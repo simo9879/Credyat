@@ -25,7 +25,7 @@ internal sealed interface Form {
 
     data class OfCharge(
         override val personId: String, val id: String?,
-        val amount: String, val owesMe: Boolean, val day: String, val start: LocalDate, val end: LocalDate?, val paused: Boolean,
+        val name: String, val amount: String, val owesMe: Boolean, val day: String, val start: LocalDate, val end: LocalDate?, val paused: Boolean,
     ) : Form {
         val signedAmount get() = signed(amount, owesMe)
         val dayNumber get() = day.toIntOrNull()?.takeIf { it in 1..31 }
@@ -46,7 +46,7 @@ internal fun recordForm(personId: String, record: Record?, gave: Boolean, today:
 )
 
 internal fun chargeForm(personId: String, charge: Charge?, today: LocalDate) = Form.OfCharge(
-    personId, charge?.id, charge?.let { plainAmount(it.amount) }.orEmpty(), (charge?.amount ?: 1) > 0,
+    personId, charge?.id, charge?.name.orEmpty(), charge?.let { plainAmount(it.amount) }.orEmpty(), (charge?.amount ?: 1) > 0,
     "${charge?.day ?: today.day}", charge?.start ?: today, charge?.end, charge?.paused ?: false,
 )
 
@@ -65,6 +65,7 @@ internal fun DebtsData.toDialog(form: Form, entriesAdded: Int): DialogUiState = 
             dateText = dateText(form.date, today),
             latestDate = today,
             note = form.note,
+            chargeName = form.id?.let { ledger.charges[ledger.records[it]?.chargeId]?.name }.orEmpty(),
             canDelete = form.id != null,
             canSave = form.signedAmount != 0L,
         )
@@ -74,6 +75,7 @@ internal fun DebtsData.toDialog(form: Form, entriesAdded: Int): DialogUiState = 
         val day = form.dayNumber
         DialogUiState.ChargeForm(
             personName = nameOf(form.personId),
+            name = form.name,
             amount = form.amount,
             owesMe = form.owesMe,
             day = form.day,

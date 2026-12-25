@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "debts"
+rootProject.name = "credyat"
 
 include(":shared", ":androidApp", ":desktopApp")

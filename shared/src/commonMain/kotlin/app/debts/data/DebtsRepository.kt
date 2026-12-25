@@ -165,9 +165,9 @@ class DebtsRepository(
     }
 
     /** The charge as it would be saved. Also used to preview how many entries saving adds. */
-    fun draftCharge(personId: String, id: String?, amount: Long, day: Int, start: LocalDate, end: LocalDate?, paused: Boolean): Charge {
+    fun draftCharge(personId: String, id: String?, amount: Long, day: Int, start: LocalDate, end: LocalDate?, paused: Boolean, name: String = ""): Charge {
         val current = id?.let { ledger.charges[it] }
-            ?: return Charge(newId(), personId, amount, day, start, end, paused, updatedAt = clock())
+            ?: return Charge(newId(), personId, amount, day, start, end, paused, name = name.trim(), updatedAt = clock())
         val activeFrom = when {
             current.start != start -> start
             current.paused && !paused -> maxOf(today, start)
@@ -175,7 +175,7 @@ class DebtsRepository(
         }
         return current.copy(
             amount = amount, day = day, start = start, end = end, paused = paused,
-            activeFrom = activeFrom, updatedAt = after(current, clock()),
+            activeFrom = activeFrom, name = name.trim(), updatedAt = after(current, clock()),
         )
     }
 

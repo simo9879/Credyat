@@ -27,7 +27,6 @@ import app.debts.data.CURRENCY
 import app.debts.presentation.DialogActions
 import app.debts.presentation.DialogUiState
 import app.debts.resources.*
-import kotlinx.datetime.LocalDate
 
 @Composable
 fun DialogHost(dialog: DialogUiState?, actions: DialogActions, wide: Boolean) {
@@ -154,6 +153,7 @@ private fun ChargeForm(state: DialogUiState.ChargeForm, actions: DialogActions, 
     ) {
         Field("Amount", state.amount, actions::changeAmount, inputModifier = Modifier.focusRequester(focus), placeholder = "0.00", suffix = CURRENCY, style = MaterialTheme.typography.titleLarge, keyboard = DecimalKeyboard)
         DirectionPicker("Owes me", "I owe", state.owesMe, onChange = actions::changeDirection)
+        Field("Name (optional)", state.name, actions::changeName, placeholder = "Rent, internet...")
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Field("Day of month", state.day, actions::changeDay, keyboard = KeyboardOptions(keyboardType = KeyboardType.Number))
             Text(state.dayHint, style = MaterialTheme.typography.bodyMedium, color = if (state.dayValid) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error)
@@ -206,7 +206,7 @@ private fun RecordForm(state: DialogUiState.RecordForm, actions: DialogActions, 
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PickerField("Date", state.dateText, Modifier.weight(1f)) { picking = true }
-                Field("Note (optional)", state.note, actions::changeNote, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Field("Note (optional)", state.note, actions::changeNote, Modifier.weight(1f), placeholder = state.chargeName, style = MaterialTheme.typography.bodyMedium)
             }
         }
     } else {
@@ -242,7 +242,7 @@ private fun RecordForm(state: DialogUiState.RecordForm, actions: DialogActions, 
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PickerField("Date", state.dateText, Modifier.weight(2f)) { picking = true }
-                    Field("Note (optional)", state.note, actions::changeNote, Modifier.weight(3f), placeholder = "Add a note...", style = MaterialTheme.typography.bodyMedium)
+                    Field("Note (optional)", state.note, actions::changeNote, Modifier.weight(3f), placeholder = state.chargeName.ifEmpty { "Add a note..." }, style = MaterialTheme.typography.bodyMedium)
                 }
                 Keypad(actions::typeAmount, actions::eraseAmount)
                 AppButton("Save record", actions::confirmDialog, Modifier.fillMaxWidth(), enabled = state.canSave)
@@ -271,27 +271,4 @@ private fun Keypad(onKey: (Char) -> Unit, onErase: () -> Unit) {
             }
         }
     }
-}
-
-private const val DAY = 86_400_000L
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun DatePick(initial: LocalDate, latest: LocalDate? = null, onClear: (() -> Unit)? = null, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = initial.toEpochDays() * DAY,
-        selectableDates = object : SelectableDates {
-            override fun isSelectableDate(utcTimeMillis: Long) = latest == null || utcTimeMillis <= latest.toEpochDays() * DAY
-        },
-    )
-    DatePickerDialog(
-        onClose,
-        confirmButton = {
-            TextButton({ state.selectedDateMillis?.let { onPick(LocalDate.fromEpochDays(it / DAY)) }; onClose() }) { Text("Choose date") }
-        },
-        dismissButton = {
-            if (onClear != null) TextButton({ onClear(); onClose() }) { Text("No end date") }
-            TextButton(onClose) { Text("Cancel") }
-        },
-    ) { DatePicker(state) }
 }

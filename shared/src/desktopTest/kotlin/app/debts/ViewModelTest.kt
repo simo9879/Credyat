@@ -78,6 +78,45 @@ class ViewModelTest {
         assertEquals(2, vm.person!!.history.size)
     }
 
+    @Test fun chargeNameLabelsItsEntries() {
+        addPerson("Maya")
+        vm.editCharge(null)
+        vm.changeAmount("100"); vm.changeDay("1"); vm.changeStart(LocalDate(2026, 11, 1)); vm.confirmDialog()
+        val id = vm.person!!.charges.single().id
+        assertEquals(listOf("", ""), vm.person!!.history.map { it.note })
+
+        // Naming it later also names the entries it already added.
+        vm.editCharge(id); vm.changeName(" Rent "); vm.confirmDialog()
+        assertEquals("Rent", vm.person!!.charges.single().name)
+        assertEquals(listOf("Rent", "Rent"), vm.person!!.history.map { it.note })
+
+        // A note on one entry replaces the name there only, and the name outlives the charge.
+        vm.editRecord(vm.person!!.history.first().id)
+        assertEquals("Rent" to "", dialog<DialogUiState.RecordForm>().let { it.chargeName to it.note })
+        vm.changeNote("Paid late"); vm.confirmDialog()
+        vm.editCharge(id); assertEquals("Rent", dialog<DialogUiState.ChargeForm>().name); vm.deleteEdited()
+        assertEquals(listOf("Paid late", "Rent"), vm.person!!.history.map { it.note })
+
+        repository.deletePerson(vm.person!!.id)
+        assertFalse("Rent" in repository.data.value.ledger.toString())
+    }
+
+    @Test fun aPersonCanHaveSeveralCharges() {
+        addPerson("Maya")
+        fun add(name: String, amount: String, owesMe: Boolean) {
+            vm.editCharge(null)
+            vm.changeName(name); vm.changeAmount(amount); vm.changeDirection(owesMe); vm.changeDay("1"); vm.changeStart(LocalDate(2026, 12, 1))
+            vm.confirmDialog()
+        }
+        add("Rent", "100", true); add("Internet", "30", false)
+        assertEquals(setOf("Rent", "Internet"), vm.person!!.charges.map { it.name }.toSet())
+        assertEquals("+70.00 MAD", vm.person!!.balance.text)
+
+        vm.editCharge(vm.person!!.charges.single { it.name == "Rent" }.id); vm.deleteEdited()
+        assertEquals("Internet", vm.person!!.charges.single().name)
+        assertEquals(setOf("Rent", "Internet"), vm.person!!.history.map { it.note }.toSet())
+    }
+
     @Test fun deletedRecordCanBeUndone() {
         addPerson("Maya", "7")
         vm.editRecord(vm.person!!.history.single().id); vm.deleteEdited()
@@ -100,6 +139,34 @@ class ViewModelTest {
         assertEquals("Maya", vm.people.archived.single().name)
         vm.undo()
         assertEquals(listOf("Jonah", "Maya"), vm.people.people.map { it.name })
+    }
+
+    @Test fun periodLimitsAmountsAndPeople() {
+        fun record(amount: Long, date: LocalDate, id: String) = repository.saveRecord(id, null, amount, date, "")
+        val maya = repository.savePerson(null, "Maya", "")
+        val jonah = repository.savePerson(null, "Jonah", "")
+        val omar = repository.savePerson(null, "Omar", "")
+        record(1_000, LocalDate(2026, 10, 31), maya)
+        record(2_000, LocalDate(2026, 11, 1), maya)
+        record(-500, LocalDate(2026, 11, 30), maya)
+        record(-700, LocalDate(2026, 11, 15), jonah)
+        record(9_000, LocalDate(2026, 12, 1), omar)
+        vm.showPeriod(LocalDate(2026, 11, 1), LocalDate(2026, 11, 30))
+        assertEquals(listOf("Jonah" to "-7.00 MAD", "Maya" to "+15.00 MAD"), vm.people.people.map { it.name to it.balance.text })
+        assertEquals("+15.00 MAD" to "-7.00 MAD", vm.people.owedToMe to vm.people.iOwe)
+        assertEquals("01 Nov 2026 - 30 Nov 2026", vm.people.period!!.text)
+
+        // Opening a person keeps the period, and still shows their full balance.
+        vm.openPerson(maya); vm.peopleClosed()
+        assertEquals("+25.00 MAD", vm.person!!.balance.text)
+        assertNotNull(vm.people.period)
+
+        vm.showPeriod(LocalDate(2025, 1, 1), LocalDate(2025, 1, 1))
+        assertEquals("01 Jan 2025", vm.people.period!!.text)
+        assertEquals("No records in this period.", vm.people.noPeopleText)
+        assertTrue(vm.people.hasPeople)
+        vm.showAllTime()
+        assertEquals("+115.00 MAD" to "-7.00 MAD", vm.people.owedToMe to vm.people.iOwe)
     }
 
     @Test fun searchFiltersByName() {

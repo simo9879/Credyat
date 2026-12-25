@@ -1,4 +1,7 @@
-# Debts
+# Credyat
+
+"Debts" in Moroccan Arabic. The code and data folders still use the original name, `debts`: renaming the Android
+app id or the folders would cut existing installs off from their data and Google sign-in.
 
 Personal debt and loan tracker for Android and Linux, built with Compose Multiplatform.
 

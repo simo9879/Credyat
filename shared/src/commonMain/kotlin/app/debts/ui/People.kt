@@ -34,12 +34,13 @@ fun PeoplePane(state: PeopleUiState, actions: PeopleActions, wide: Boolean, modi
 
     Column(modifier.fillMaxHeight()) {
         Row(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Debts", style = if (wide) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
+            Text("Credyat", style = if (wide) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
             Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f)) { if (state.sync != null) SyncBadge(state.sync) }
             if (wide) AppButton("Add person", actions::addPerson, icon = Res.drawable.person_add)
             IconAction(Res.drawable.settings, "Settings", onClick = actions::openSettings)
         }
+        if (state.hasPeople) PeriodFilter(state, actions)
         Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), Arrangement.spacedBy(12.dp)) {
             val d = LocalDirectionColors.current
             Total("Owed to me", state.owedToMe, d.owedToMeContainer, d.onOwedToMeContainer)
@@ -97,6 +98,26 @@ fun PeoplePane(state: PeopleUiState, actions: PeopleActions, wide: Boolean, modi
             AppButton("Add person", actions::addPerson, Modifier.fillMaxWidth().padding(16.dp), icon = Res.drawable.person_add)
         }
     }
+}
+
+/** Shows which period the amounts cover, and opens the picker to change it. */
+@Composable
+private fun PeriodFilter(state: PeopleUiState, actions: PeopleActions) {
+    val c = MaterialTheme.colorScheme
+    val period = state.period
+    var picking by remember { mutableStateOf(false) }
+    Row(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().heightIn(min = 48.dp).clip(MediumShape)
+            .background(if (period != null) c.secondaryContainer else c.listSurface).border(1.dp, c.outlineVariant, MediumShape)
+            .clickable(onClickLabel = "Choose a period") { picking = true }.padding(start = 16.dp),
+        Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+    ) {
+        val content = if (period != null) c.onSecondaryContainer else c.onSurface
+        Symbol(Res.drawable.date_range, tint = content)
+        OneLine(period?.text ?: "All time", MaterialTheme.typography.labelLarge, content, Modifier.weight(1f))
+        if (period != null) IconAction(Res.drawable.close, "Show all time", content, actions::showAllTime)
+    }
+    if (picking) PeriodPick(period?.from, period?.to, state.latestDate, onClose = { picking = false }, onPick = actions::showPeriod)
 }
 
 @Composable

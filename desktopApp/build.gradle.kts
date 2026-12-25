@@ -27,7 +27,7 @@ compose.desktop {
         mainClass = "app.debts.desktop.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Deb)
-            packageName = "debts"
+            packageName = "credyat"
             packageVersion = "1.0.0"
             // Needed for secure connections to Google in the packaged app.
             modules("jdk.crypto.ec", "jdk.unsupported")

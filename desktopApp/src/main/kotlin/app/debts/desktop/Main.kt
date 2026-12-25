@@ -31,7 +31,7 @@ fun main() {
     // Two copies running at once would overwrite each other's changes.
     val lock = RandomAccessFile(File(data, "lock"), "rw").channel.tryLock()
     if (lock == null) {
-        System.err.println("Debts is already open.")
+        System.err.println("Credyat is already open.")
         exitProcess(1)
     }
     application {
@@ -41,7 +41,7 @@ fun main() {
         }
         Window(
             onCloseRequest = ::exitApplication,
-            title = "Debts",
+            title = "Credyat",
             state = rememberWindowState(size = DpSize(1200.dp, 800.dp)),
             // On key release, so the letter is not also typed into the field that opens.
             onPreviewKeyEvent = {

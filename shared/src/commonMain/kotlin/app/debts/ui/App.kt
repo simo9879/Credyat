@@ -34,7 +34,7 @@ fun App(viewModel: DebtsViewModel) {
                     fullScreenForm -> DialogHost(dialog, actions, wide)
                     app.settingsOpen -> SettingsScreen(viewModel.settings, actions, wide)
                     wide -> Row {
-                        PeoplePane(viewModel.people, actions, wide = true, Modifier.width(380.dp).background(MaterialTheme.colorScheme.surfaceContainerLow))
+                        PeoplePane(viewModel.people, actions, wide = true, Modifier.width(404.dp).background(MaterialTheme.colorScheme.surfaceContainerLow))
                         VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                         PersonPane(viewModel.person, actions, wide = true, Modifier.weight(1f))
                     }

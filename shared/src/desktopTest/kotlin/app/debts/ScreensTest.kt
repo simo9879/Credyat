@@ -1,6 +1,8 @@
 package app.debts
 
 import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.unit.Density
 import app.debts.data.*
 import app.debts.presentation.DebtsViewModel
@@ -31,7 +33,7 @@ class ScreensTest {
         r.savePerson(null, "Priya Nair", "", 0)
         r.savePerson(null, "يوسف العلوي", "", -1_800)
         val maya = r.savePerson(null, "Maya Patel", "Shared apartment utilities & groceries", 0)
-        r.saveCharge(r.draftCharge(maya, null, 12_000, 1, LocalDate(2026, 10, 1), null, false))
+        r.saveCharge(r.draftCharge(maya, null, 12_000, 1, LocalDate(2026, 10, 1), null, false, "Internet"))
         r.saveRecord(maya, null, -8_000, LocalDate(2026, 11, 18), "Bank transfer")
         r.saveRecord(maya, null, 2_500, LocalDate(2026, 12, 24), "Dinner split")
         r.connect()
@@ -39,12 +41,16 @@ class ScreensTest {
         return vm
     }
 
-    private fun draw(name: String, theme: ThemeChoice, wide: Boolean, vm: DebtsViewModel = viewModel(theme), setup: DebtsViewModel.() -> Unit = {}) {
+    private fun draw(name: String, theme: ThemeChoice, wide: Boolean, vm: DebtsViewModel = viewModel(theme), click: Offset? = null, setup: DebtsViewModel.() -> Unit = {}) {
         vm.setup()
         val scene = if (wide) ImageComposeScene(1200, 800, Density(1f)) { App(vm) } else ImageComposeScene(824, 1830, Density(2f)) { App(vm) }
         try {
             // Resources load in the background and sheets animate in.
             var image = scene.render(0)
+            if (click != null) {
+                scene.sendPointerEvent(PointerEventType.Press, click)
+                scene.sendPointerEvent(PointerEventType.Release, click)
+            }
             for (i in 1..25) { Thread.sleep(20); image = scene.render(i * 40_000_000L) }
             File(out, "$name.png").writeBytes(image.encodeToData()!!.bytes)
         } finally {
@@ -56,9 +62,14 @@ class ScreensTest {
         val l = ThemeChoice.Light; val d = ThemeChoice.Dark
         draw("phone-people-light", l, false) { back() }
         draw("phone-people-dark", d, false) { back() }
+        draw("phone-period", l, false) { back(); showPeriod(LocalDate(2026, 11, 1), LocalDate(2026, 11, 30)) }
+        draw("phone-period-picker", l, false, click = Offset(300f, 160f)) { back(); showPeriod(LocalDate(2026, 11, 1), LocalDate(2026, 11, 30)) }
         draw("phone-empty", l, false, viewModel(l, filled = false))
         draw("phone-detail-light", l, false)
         draw("phone-detail-dark", d, false) { editRecord(person!!.history.first().id); deleteEdited() }
+        draw("phone-charges", l, false) {
+            editCharge(null); changeName("Rent"); changeAmount("900"); changeDirection(false); confirmDialog()
+        }
         draw("phone-record-light", l, false) { addRecord(gave = true) }
         draw("phone-record-dark", d, false) { editRecord(person!!.history.first().id); changeDirection(false) }
         draw("phone-person", l, false) { addPerson() }
@@ -71,6 +82,7 @@ class ScreensTest {
         val l = ThemeChoice.Light; val d = ThemeChoice.Dark
         draw("desktop-main-light", l, true)
         draw("desktop-main-dark", d, true)
+        draw("desktop-period-picker", d, true, click = Offset(150f, 90f))
         draw("desktop-record", l, true) { addRecord(gave = true) }
         draw("desktop-charge", d, true) { editCharge(null) }
         draw("desktop-person", l, true) { addPerson() }

@@ -13,6 +13,11 @@ internal fun amountUi(amount: Long) = AmountUi(
 
 internal fun dateText(date: LocalDate, today: LocalDate) = if (date == today) "Today" else formatDate(date)
 
+private fun periodText(period: ClosedRange<LocalDate>): String {
+    val from = formatDate(period.start)
+    return if (period.start == period.endInclusive) from else "$from - ${formatDate(period.endInclusive)}"
+}
+
 private fun DebtsData.syncStatus() = when (sync) {
     SyncState.Syncing -> SyncStatus.Syncing
     SyncState.Offline -> SyncStatus.Offline
@@ -20,17 +25,21 @@ private fun DebtsData.syncStatus() = when (sync) {
     SyncState.Idle -> if (prefs.connected) SyncStatus.Synced else SyncStatus.NotConnected
 }
 
-internal fun DebtsData.toPeople(query: String, focusSearch: Boolean, archivedShown: Boolean, selected: String?): PeopleUiState {
-    val balances = ledger.balances()
+internal fun DebtsData.toPeople(
+    period: ClosedRange<LocalDate>?, query: String, focusSearch: Boolean, archivedShown: Boolean, selected: String?,
+): PeopleUiState {
+    val balances = ledger.balances(period)
     val withCharge = ledger.charges.values.filter { !it.deleted && !it.paused }.map { it.personId }.toSet()
     val everyone = ledger.people.values.filter { !it.deleted }.sortedBy { it.name.lowercase() }
-    val (archived, active) = everyone.partition { it.archived }
+    val (archived, active) = everyone.filter { period == null || it.id in balances }.partition { it.archived }
     val totals = active.map { balances[it.id] ?: 0 }
     val wanted = query.trim()
     fun rows(people: List<Person>) = people.filter { it.name.contains(wanted, ignoreCase = true) }.map {
         PersonRowUi(it.id, it.name, amountUi(balances[it.id] ?: 0), !it.archived && it.id in withCharge, it.id == selected)
     }
     return PeopleUiState(
+        period = period?.let { PeriodUi(it.start, it.endInclusive, periodText(it)) },
+        latestDate = today,
         owedToMe = formatAmount(totals.filter { it > 0 }.sum()),
         iOwe = formatAmount(totals.filter { it < 0 }.sum()),
         sync = if (prefs.connected) syncStatus() else null,
@@ -38,7 +47,11 @@ internal fun DebtsData.toPeople(query: String, focusSearch: Boolean, archivedSho
         query = query,
         focusSearch = focusSearch,
         people = rows(active),
-        noPeopleText = if (wanted.isEmpty()) "Everyone is archived." else "No one matches \"$wanted\".",
+        noPeopleText = when {
+            wanted.isNotEmpty() -> "No one matches \"$wanted\"."
+            period != null -> "No records in this period."
+            else -> "Everyone is archived."
+        },
         archivedCount = archived.size,
         archivedShown = archivedShown,
         archived = if (archivedShown) rows(archived) else emptyList(),
@@ -50,7 +63,7 @@ internal fun DebtsData.toPerson(id: String?): PersonUiState? {
     var balance = 0L
     val history = ledger.recordsOf(person.id).map {
         balance += it.amount
-        RecordUi(it.id, dateText(it.date, today), it.note, it.chargeId != null, amountUi(it.amount), formatAmount(balance))
+        RecordUi(it.id, dateText(it.date, today), ledger.noteOf(it), it.chargeId != null, amountUi(it.amount), formatAmount(balance))
     }.reversed()
     return PersonUiState(
         person.id, person.name, person.note, person.archived, amountUi(balance),
@@ -65,7 +78,8 @@ private fun Charge.toUi(archived: Boolean, today: LocalDate): ChargeUi {
     val amount = amountUi(amount)
     return ChargeUi(
         id = id,
-        title = "${amount.text} · ${amount.direction.label}",
+        name = name,
+        amount = "${amount.text} · ${amount.direction.label}",
         schedule = "${ordinal(day)} of month · " + if (!stopped && next != null) "Next: ${formatDate(next)}" else status,
         status = status,
         running = !stopped && next != null,

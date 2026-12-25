@@ -115,12 +115,12 @@ class DesktopAuth(private val dir: File) : GoogleAuth {
                     val line = try {
                         socket.getInputStream().bufferedReader().readLine().orEmpty()
                     } catch (e: SocketTimeoutException) {
-                        "" // Browsers sometimes open a connection without using it.
+                        "" // Browsers sometimes open a connectioe <b> without using it.
                     }
                     val query = line.substringAfter('?', "").substringBefore(' ').split('&').filter { '=' in it }
                         .associate { it.substringBefore('=') to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
                     val ours = query["state"] == state
-                    val text = if (ours && "code" in query) "Signed in. You can close this tab and go back to Debts." else "Sign-in was not completed."
+                    val text = if (ours && "code" in query) "Signed in. You can close this tab and go back to Credyat." else "Sign-in was not completed."
                     val body = text.toByteArray()
                     socket.getOutputStream().write("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray() + body)
                     if (ours) return query["code"] ?: throw SignInException("Google sign-in was cancelled.")

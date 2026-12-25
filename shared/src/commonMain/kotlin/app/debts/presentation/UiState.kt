@@ -21,7 +21,12 @@ data class NoticeUi(val text: String, val canUndo: Boolean)
 
 enum class SyncStatus { NotConnected, Synced, Syncing, Offline, Failed }
 
+data class PeriodUi(val from: LocalDate, val to: LocalDate, val text: String)
+
 data class PeopleUiState(
+    /** When set, all amounts count only records in this period, and people without any are hidden. */
+    val period: PeriodUi?,
+    val latestDate: LocalDate,
     val owedToMe: String,
     val iOwe: String,
     /** Null until Google Drive is connected. */
@@ -48,7 +53,7 @@ data class PersonUiState(
     val history: List<RecordUi>,
 )
 
-data class ChargeUi(val id: String, val title: String, val schedule: String, val status: String, val running: Boolean)
+data class ChargeUi(val id: String, val name: String, val amount: String, val schedule: String, val status: String, val running: Boolean)
 
 data class RecordUi(val id: String, val date: String, val note: String, val auto: Boolean, val amount: AmountUi, val balanceAfter: String)
 
@@ -74,6 +79,8 @@ sealed interface DialogUiState {
         val dateText: String,
         val latestDate: LocalDate,
         val note: String,
+        /** Shown in place of an empty note on entries added by a named monthly charge. */
+        val chargeName: String,
         val canDelete: Boolean,
         val canSave: Boolean,
     ) : DialogUiState
@@ -89,6 +96,7 @@ sealed interface DialogUiState {
 
     data class ChargeForm(
         val personName: String,
+        val name: String,
         val amount: String,
         val owesMe: Boolean,
         val day: String,

@@ -48,6 +48,16 @@ class RepositoryTest {
         assertEquals("{broken", dir.listFiles()!!.single { "unreadable" in it.name }.readText())
     }
 
+    @Test fun filesFromBeforeChargesHadNamesStillOpen() {
+        val dir = dir()
+        File(dir, "ledger.json").writeText(
+            """{"people":{"p":{"id":"p","name":"Maya","createdAt":1,"updatedAt":1}},"records":{},"charges":{"c":{"id":"c","personId":"p","amount":100,"day":1,"start":"2026-12-01","end":null,"paused":false,"activeFrom":"2026-12-01","updatedAt":1,"deleted":false}}}""",
+        )
+        val m = device(dir)
+        assertEquals("", m.ledger.charges.values.single().name)
+        assertEquals(1, m.ledger.recordsOf("p").size)
+    }
+
     @Test fun phoneAndLinuxShareData() {
         val phone = device(); val linux = device()
         phone.savePerson(null, "Maya", ""); linux.savePerson(null, "Jonah", "")

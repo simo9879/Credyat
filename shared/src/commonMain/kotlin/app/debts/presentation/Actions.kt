@@ -13,6 +13,10 @@ interface PeopleActions {
     fun searchFocusChanged(focused: Boolean)
     fun toggleArchivedShown()
 
+    /** Counts only records from [from] to [to], both included. */
+    fun showPeriod(from: LocalDate, to: LocalDate)
+    fun showAllTime()
+
     /** The list left the screen, so its search starts over next time. */
     fun peopleClosed()
 }

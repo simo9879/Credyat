@@ -47,6 +47,7 @@ data class Charge(
     val end: LocalDate? = null,
     val paused: Boolean = false,
     val activeFrom: LocalDate = start,
+    val name: String = "",
     override val updatedAt: Long,
     override val deleted: Boolean = false,
 ) : Entry
@@ -65,11 +66,15 @@ data class Ledger(
         .filter { it.personId == personId && !it.deleted }
         .sortedWith(compareBy({ it.date }, { it.createdAt }, { it.id }))
 
+    /** The record's own note, or else the name of the monthly charge that added it. */
+    fun noteOf(record: Record): String = record.note.ifEmpty { charges[record.chargeId]?.name.orEmpty() }
+
     fun chargesOf(personId: String): List<Charge> =
         charges.values.filter { it.personId == personId && !it.deleted }.sortedBy { it.id }
 
-    fun balances(): Map<String, Long> = records.values
-        .filter { !it.deleted }
+    /** Totals per person, counting only the records dated in [period] if there is one. People without any are left out. */
+    fun balances(period: ClosedRange<LocalDate>? = null): Map<String, Long> = records.values
+        .filter { !it.deleted && (period == null || it.date in period) }
         .groupBy { it.personId }
         .mapValues { (_, list) -> list.sumOf { it.amount } }
 
@@ -82,7 +87,7 @@ data class Ledger(
                 if (r.personId == id) r.copy(amount = 0, note = "", deleted = true, updatedAt = after(r, now)) else r
             },
             charges = charges.mapValues { (_, c) ->
-                if (c.personId == id) c.copy(amount = 0, deleted = true, updatedAt = after(c, now)) else c
+                if (c.personId == id) c.copy(amount = 0, name = "", deleted = true, updatedAt = after(c, now)) else c
             },
         )
     }

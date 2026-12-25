@@ -31,6 +31,7 @@ class DebtsViewModel(
     private var notice by mutableStateOf<Notice?>(null)
     private var query by mutableStateOf("")
     private var archivedShown by mutableStateOf(false)
+    private var period by mutableStateOf<ClosedRange<LocalDate>?>(null)
     private var focusSearch by mutableStateOf(false)
     private var searching = false
     private var noticeTimer: Job? = null
@@ -44,7 +45,7 @@ class DebtsViewModel(
             notice = notice?.let { NoticeUi(it.text, it.undo != null) },
         )
     }
-    val people by derive { data.toPeople(query, focusSearch, archivedShown, selected) }
+    val people by derive { data.toPeople(period, query, focusSearch, archivedShown, selected) }
     val person by derive { data.toPerson(selected) }
     val settings by derive { data.toSettings() }
     val dialog by derive { form?.let { data.toDialog(it, entriesAddedBy(it)) } }
@@ -138,7 +139,11 @@ class DebtsViewModel(
 
     override fun toggleArchivedShown() { archivedShown = !archivedShown }
 
+    override fun showPeriod(from: LocalDate, to: LocalDate) { period = from..to }
+    override fun showAllTime() { period = null }
+
     override fun peopleClosed() {
+        // The period stays, so you can look at one person after another within it.
         searching = false
         query = ""
         archivedShown = false
@@ -193,7 +198,7 @@ class DebtsViewModel(
     // Dialogs
 
     override fun changeName(name: String) {
-        form = when (val f = form) { is Form.OfPerson -> f.copy(name = name); else -> f }
+        form = when (val f = form) { is Form.OfPerson -> f.copy(name = name); is Form.OfCharge -> f.copy(name = name); else -> f }
     }
 
     override fun changeNote(note: String) {
@@ -247,7 +252,7 @@ class DebtsViewModel(
     private fun chargeFrom(form: Form.OfCharge): Charge? {
         val day = form.dayNumber
         if (day == null || form.signedAmount == 0L || form.endsTooEarly) return null
-        return repository.draftCharge(form.personId, form.id, form.signedAmount, day, form.start, form.end, form.paused)
+        return repository.draftCharge(form.personId, form.id, form.signedAmount, day, form.start, form.end, form.paused, form.name)
     }
 
     private fun entriesAddedBy(form: Form): Int =

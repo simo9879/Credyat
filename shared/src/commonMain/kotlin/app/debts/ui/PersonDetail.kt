@@ -64,9 +64,9 @@ fun PersonPane(person: PersonUiState?, actions: PersonActions, wide: Boolean, mo
             }
             item(key = "charges") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionLabel("Monthly charge", Modifier.weight(1f))
-                    TextButton({ actions.editCharge(charges.singleOrNull()?.id) }, Modifier.heightIn(min = 48.dp)) {
-                        Text(if (charges.size == 1) "Edit" else "Add", style = MaterialTheme.typography.labelLarge)
+                    SectionLabel("Monthly charges", Modifier.weight(1f))
+                    TextButton({ actions.editCharge(null) }, Modifier.heightIn(min = 48.dp)) {
+                        Text("Add", style = MaterialTheme.typography.labelLarge)
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,7 +118,8 @@ private fun ChargeCard(charge: ChargeUi, onClick: () -> Unit) {
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(charge.title, style = MaterialTheme.typography.titleMedium)
+            if (charge.name.isNotEmpty()) Text(charge.name, style = MaterialTheme.typography.titleMedium)
+            Text(charge.amount, style = if (charge.name.isEmpty()) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium)
             Text(
                 charge.schedule,
                 style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant,

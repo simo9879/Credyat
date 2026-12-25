@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Add Record (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto flex flex-col justify-end bg-dark-scrim/60">
+    <!-- Bottom Sheet -->
+    <section aria-label="Add record" class="w-full rounded-t-xl bg-dark-surface-container border-t border-dark-outline-variant p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Add record · Maya Patel</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">Current: +145.00 MAD</p>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface-variant flex items-center justify-center hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-sm" role="group" aria-label="Direction">
+        <button type="button" aria-pressed="false" class="min-h-[48px] px-md rounded-md bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant inline-flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I gave</span>
+        </button>
+        <button type="button" aria-pressed="true" class="min-h-[48px] px-md rounded-md bg-dark-i-owe-container text-dark-on-i-owe-container border-2 border-dark-i-owe inline-flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south_west</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I received</span>
+        </button>
+      </div>
+
+      <div class="p-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-baseline justify-between gap-md">
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant block">Amount</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums text-dark-on-surface">145.00 MAD</span>
+        </div>
+        <div class="text-right">
+          <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-variant block">New balance</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface-variant">0.00 MAD (Settled)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-5 gap-sm">
+        <label class="col-span-2 flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Date</span>
+          <input type="text" value="Today" readonly class="min-h-[48px] px-md rounded-md border border-dark-outline bg-dark-surface-container-lowest text-body-md text-dark-on-surface">
+        </label>
+        <label class="col-span-3 flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Note (optional)</span>
+          <input type="text" placeholder="Add a note..." class="min-h-[48px] px-md rounded-md border border-dark-outline bg-dark-surface-container-lowest text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-3 gap-sm pt-xs" role="group" aria-label="Numeric keypad">
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">1</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">2</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">3</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">4</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">5</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">6</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">7</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">8</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">9</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">.</button>
+        <button type="button" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-title-lg font-title tabular-nums text-dark-on-surface">0</button>
+        <button type="button" aria-label="Backspace" class="min-h-[52px] rounded-sm bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">backspace</span>
+        </button>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-xl py-md rounded-md bg-dark-primary text-dark-on-primary inline-flex items-center justify-center hover:opacity-90">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+      </button>
+    </section>
+  </div>
+</body>
+</html>

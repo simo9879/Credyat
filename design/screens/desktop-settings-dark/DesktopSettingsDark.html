@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Desktop Settings (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen bg-dark-surface">
+    <div class="max-w-2xl mx-auto p-2xl flex flex-col gap-2xl">
+      <header class="flex items-center gap-md pb-lg border-b border-dark-outline-variant">
+        <button type="button" aria-label="Back to people" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Settings</h1>
+      </header>
+
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Preferences</h2>
+        <div class="border border-dark-outline-variant rounded-lg bg-dark-surface-container-low overflow-hidden">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Theme</span>
+            <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-dark-surface-container w-72" role="group" aria-label="Theme">
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-dark-on-surface-variant">System</button>
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-dark-on-surface-variant">Light</button>
+              <button type="button" aria-pressed="true" class="min-h-[48px] rounded-sm bg-dark-surface-container-high text-label-md font-label text-dark-on-surface border border-dark-outline-variant">Dark</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Sync &amp; backup (Not connected)</h2>
+        <div class="border border-dark-outline-variant rounded-lg bg-dark-surface-container-low p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-dark-on-surface-variant shrink-0" aria-hidden="true">cloud_off</span>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface block">Google Drive not connected</span>
+              <span data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant block">Connect Google Drive to sync and restore between phone and desktop.</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-[48px] px-lg rounded-md bg-dark-primary text-dark-on-primary shrink-0 hover:opacity-90">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Connect Drive</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

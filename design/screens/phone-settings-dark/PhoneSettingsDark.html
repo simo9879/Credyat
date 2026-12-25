@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Settings (Dark &amp; Backup States)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-dark-surface flex flex-col">
+    <header class="px-sm pt-md pb-sm flex items-center gap-xs border-b border-dark-outline-variant">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Settings</h1>
+    </header>
+
+    <main class="p-lg flex flex-col gap-xl">
+      <!-- Preferences -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Preferences</h2>
+        <div class="border border-dark-outline-variant rounded-lg bg-dark-surface-container-low overflow-hidden">
+          <div class="p-lg flex flex-col gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface block">Theme</span>
+            <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-dark-surface-container" role="group" aria-label="Theme">
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-dark-on-surface-variant">System</button>
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-dark-on-surface-variant">Light</button>
+              <button type="button" aria-pressed="true" class="min-h-[48px] rounded-sm bg-dark-surface-container-high text-label-md font-label text-dark-on-surface border border-dark-outline-variant">Dark</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sync & backup: Syncing State -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Sync &amp; backup · Syncing</h2>
+        <div class="border border-dark-outline-variant rounded-lg bg-dark-surface-container-low p-lg flex flex-col gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">sync</span>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface block">Syncing with Google Drive...</span>
+              <span data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant">maya.ledger@gmail.com · 5 people, 28 records</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+            <div class="w-2/3 h-full bg-dark-primary rounded-full"></div>
+          </div>
+          <button type="button" disabled class="min-h-[48px] px-md rounded-md bg-dark-surface-container-highest text-dark-on-surface-variant opacity-60 cursor-not-allowed">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Syncing...</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sync & backup: Failed State -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Sync &amp; backup · Failed</h2>
+        <div class="border border-dark-error rounded-lg bg-dark-error-container text-dark-on-error-container p-lg flex flex-col gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md block">Sync failed</span>
+              <span data-design-text-token="body-md" class="text-body-md block">Could not reach Google Drive. Your local data is safe.</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-[48px] px-lg rounded-md bg-dark-error text-dark-on-error inline-flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Retry sync</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

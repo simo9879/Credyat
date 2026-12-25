@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal — Debts — Notebook Ledger Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-xl max-w-5xl mx-auto">
+
+  <header class="mb-2xl border-b border-light-outline-variant pb-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-sm">Modal</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Centered dialogs for Linux desktop and bottom sheets for Android phone. Uses crisp borders and tonal separation without blur.
+    </p>
+  </header>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">standard (desktop dialog preview)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used on desktop for Add/Edit Record, Add/Edit Person, and Add/Edit Monthly Charge.
+    </p>
+    <div class="p-xl rounded-lg bg-light-surface-container flex justify-center">
+      <!-- COMPONENT: modal-standard -->
+      <dialog open data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" class="static w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-xl text-light-on-surface">
+        <header class="flex items-start justify-between gap-md mb-lg">
+          <div>
+            <h2 id="modal-standard-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Add record</h2>
+            <p id="modal-standard-01-desc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Maya Patel · Current: +145.00 MAD</p>
+          </div>
+          <button type="button" aria-label="Close dialog" class="min-h-[48px] min-w-[48px] -mt-sm -mr-sm rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[24px]">close</span>
+          </button>
+        </header>
+        <div id="modal-standard-01-body" class="mb-xl">
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface">Form fields sit here with a live preview of the new balance.</p>
+        </div>
+        <footer class="flex items-center justify-end gap-sm">
+          <button type="button" class="min-h-[48px] px-lg rounded-md border border-light-outline text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-xl rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">alert (delete confirmation)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used for confirming person deletion or backup restore.
+    </p>
+    <div class="p-xl rounded-lg bg-light-surface-container flex justify-center">
+      <!-- COMPONENT: modal-alert -->
+      <dialog open role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-alert-01-title" class="static w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-xl text-light-on-surface">
+        <header class="mb-md">
+          <h2 id="modal-alert-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Delete Maya Patel?</h2>
+        </header>
+        <div id="modal-alert-01-body" class="mb-xl">
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">This permanently removes Maya Patel and all 14 records from your notebook.</p>
+        </div>
+        <footer class="flex items-center justify-end gap-sm">
+          <button type="button" class="min-h-[48px] px-lg rounded-md border border-light-outline text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-xl rounded-md bg-light-error text-light-on-error hover:opacity-90">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete person</span>
+          </button>
+        </footer>
+      </dialog>
+    </div>
+  </section>
+
+</body>
+</html>

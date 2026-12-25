@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Debts — Notebook Ledger Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-xl max-w-5xl mx-auto">
+
+  <header class="mb-2xl border-b border-light-outline-variant pb-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-sm">Button</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Material 3 buttons with 48dp minimum touch targets for primary actions ("I gave", "I received", "Save record"), icon buttons, and destructive confirmations.
+    </p>
+  </header>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">primary</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Use for the single highest-emphasis action on a screen or sheet, such as saving a record or adding a person. Shown across default, hover, focused, pressed, and disabled states.
+    </p>
+    <div class="flex flex-wrap items-end gap-lg">
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Hover</span>
+        <!-- COMPONENT: button-primary-hover -->
+        <button
+          data-component-id="button-primary-hover"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center gap-sm"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Focused</span>
+        <!-- COMPONENT: button-primary-focused -->
+        <button
+          data-component-id="button-primary-focused"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm outline outline-2 outline-offset-2 outline-light-primary"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Pressed</span>
+        <!-- COMPONENT: button-primary-pressed -->
+        <button
+          data-component-id="button-primary-pressed"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center gap-sm scale-[0.98]"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-surface-container-highest text-light-on-surface-variant opacity-60 cursor-not-allowed inline-flex items-center justify-center gap-sm"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save record</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">secondary &amp; destructive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Secondary outlined buttons pair with primary actions; destructive buttons confirm irreversible deletions.
+    </p>
+    <div class="flex flex-wrap items-end gap-lg">
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md border border-light-outline bg-light-surface text-light-on-surface inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:bg-light-surface-container"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Destructive</span>
+        <!-- COMPONENT: button-destructive -->
+        <button
+          data-component-id="button-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          type="button"
+          class="min-h-[48px] px-xl py-md rounded-md bg-light-error text-light-on-error inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error active:scale-[0.98]"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete person</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">icon</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Minimum 48x48dp touch target for header navigation, settings, search, and overflow actions.
+    </p>
+    <div class="flex flex-wrap items-end gap-lg">
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-icon -->
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open settings"
+          class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:bg-light-surface-container-high"
+        >
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Hover</span>
+        <!-- COMPONENT: button-icon-hover -->
+        <button
+          data-component-id="button-icon-hover"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open settings"
+          class="min-h-[48px] min-w-[48px] rounded-full bg-light-surface-container text-light-on-surface inline-flex items-center justify-center"
+        >
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Focused</span>
+        <!-- COMPONENT: button-icon-focused -->
+        <button
+          data-component-id="button-icon-focused"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open settings"
+          class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface inline-flex items-center justify-center outline outline-2 outline-offset-2 outline-light-primary"
+        >
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-icon-disabled -->
+        <button
+          data-component-id="button-icon-disabled"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          disabled
+          aria-label="Open settings"
+          class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface-variant opacity-40 cursor-not-allowed inline-flex items-center justify-center"
+        >
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">with-icon</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Use for directional ledger actions ("I gave" / "I received") and primary FAB-style actions ("Add person").
+    </p>
+    <div class="flex flex-wrap items-end gap-lg">
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Owed to me action</span>
+        <!-- COMPONENT: button-with-icon -->
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="min-h-[48px] px-lg py-md rounded-md bg-light-owed-to-me-container text-light-on-owed-to-me-container border border-light-outline-variant inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-owed-to-me active:scale-[0.98]"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">north_east</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I gave</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">I owe / received action</span>
+        <!-- COMPONENT: button-with-icon-received -->
+        <button
+          data-component-id="button-with-icon-received"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="min-h-[48px] px-lg py-md rounded-md bg-light-i-owe-container text-light-on-i-owe-container border border-light-outline-variant inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-i-owe active:scale-[0.98]"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I received</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

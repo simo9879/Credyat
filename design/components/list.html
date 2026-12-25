@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List — Debts — Notebook Ledger Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-xl max-w-5xl mx-auto">
+
+  <header class="mb-2xl border-b border-light-outline-variant pb-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-sm">List</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Notebook-style ledger rows for people, history entries, and settings items. Tabular figures align amounts cleanly on the right.
+    </p>
+  </header>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">interactive (people rows)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used in the People home list and desktop master pane. Shows default, hover, selected/focused, pressed, and disabled states.
+    </p>
+    <div class="max-w-md border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-lowest">
+      <!-- COMPONENT: list-interactive -->
+      <nav aria-label="People list states">
+        <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-light-outline-variant">
+          <li>
+            <a href="#maya" aria-current="page" class="min-h-[64px] px-lg py-md flex items-center justify-between gap-md bg-light-secondary-container text-light-on-secondary-container">
+              <div class="min-w-0">
+                <div class="flex items-center gap-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md truncate">Maya Patel (Selected)</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" title="Monthly charge">event_repeat</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-owed-to-me">Owes me</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+145.00 MAD</span>
+            </a>
+          </li>
+          <li>
+            <a href="#jonah" class="min-h-[64px] px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary active:bg-light-surface-container">
+              <div class="min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md block truncate">Jonah Lindqvist (Default)</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-i-owe">I owe</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-i-owe shrink-0">-42.50 MAD</span>
+            </a>
+          </li>
+          <li>
+            <a href="#priya" class="min-h-[64px] px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-low text-light-on-surface">
+              <div class="min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md block truncate">Priya Nair (Hover)</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Settled</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-on-surface-variant shrink-0">0.00 MAD</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">two-line (history entries)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used in Person detail history. Automatic monthly entries use a subtle tonal surface and repeat badge to distinguish them from manual entries.
+    </p>
+    <div class="max-w-lg border border-light-outline-variant rounded-lg overflow-hidden bg-light-surface-container-lowest">
+      <!-- COMPONENT: list-two-line -->
+      <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-light-outline-variant">
+        <li class="px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-lowest">
+          <div class="min-w-0">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface font-medium">24 Dec 2026</span>
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant truncate">Dinner split</span>
+            </div>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">Balance: +145.00 MAD</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+25.00 MAD</span>
+        </li>
+        <li class="px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-low">
+          <div class="min-w-0">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant">event_repeat</span>
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface font-medium">01 Dec 2026</span>
+              <span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-high text-light-on-surface-variant">Auto</span>
+            </div>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">Balance: +120.00 MAD</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+120.00 MAD</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">single-line, with-leading-icon &amp; with-trailing-action</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used in Settings rows and action menus.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+      <!-- COMPONENT: list-single -->
+      <ul data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest">
+        <li class="min-h-[48px] px-lg py-md flex items-center justify-between">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Theme: System</span>
+        </li>
+      </ul>
+
+      <!-- COMPONENT: list-leading-icon -->
+      <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest">
+        <li class="min-h-[48px] px-lg py-md flex items-center gap-md">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">cloud_done</span>
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Google Drive connected</span>
+        </li>
+      </ul>
+
+      <!-- COMPONENT: list-trailing-action -->
+      <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest">
+        <li class="min-h-[48px] px-lg py-sm flex items-center justify-between gap-md">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Monthly charge: 120.00 MAD</span>
+          <button type="button" aria-label="Edit monthly charge" class="min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- COMPONENT: list-interactive-2 -->
+      <ul data-component-id="list-interactive-2" data-component-type="list" data-component-variant="interactive" role="menu" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest">
+        <li role="none">
+          <button role="menuitem" type="button" class="w-full min-h-[48px] px-lg py-md text-left hover:bg-light-surface-container-low">
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Archive person</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>

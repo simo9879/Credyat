@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-light-surface flex flex-col">
+    <header class="px-sm pt-md pb-sm flex items-center gap-xs border-b border-light-outline-variant">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Settings</h1>
+    </header>
+
+    <main class="p-lg flex flex-col gap-xl">
+      <!-- Preferences -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Preferences</h2>
+        <div class="border border-light-outline-variant rounded-lg bg-light-surface-container-lowest overflow-hidden">
+          <div class="p-lg flex flex-col gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Theme</span>
+            <div class="grid grid-cols-3 gap-xs p-xs rounded-md bg-light-surface-container" role="group" aria-label="Theme">
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface">System</button>
+              <button type="button" aria-pressed="true" class="min-h-[48px] rounded-sm bg-light-surface-container-lowest text-label-md font-label text-light-on-surface border border-light-outline-variant">Light</button>
+              <button type="button" aria-pressed="false" class="min-h-[48px] rounded-sm text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface">Dark</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sync & backup -->
+      <section class="flex flex-col gap-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sync &amp; backup</h2>
+        <div class="border border-light-outline-variant rounded-lg bg-light-surface-container-lowest p-lg flex flex-col gap-lg">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-light-owed-to-me mt-xs" aria-hidden="true">cloud_done</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Google Drive connected</span>
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant block">maya.ledger@gmail.com</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums block mt-xs">Last synced: Today, 09:42</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[48px] px-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sync now</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-md rounded-md border border-light-outline text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Restore</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

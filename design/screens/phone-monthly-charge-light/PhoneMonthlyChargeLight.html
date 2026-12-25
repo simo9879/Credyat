@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Monthly Charge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto flex flex-col justify-between bg-light-surface">
+    <div>
+      <header class="px-sm pt-md pb-sm flex items-center justify-between border-b border-light-outline-variant">
+        <div class="flex items-center gap-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[24px]">close</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Monthly charge</h1>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Maya Patel</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-lg flex flex-col gap-lg">
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amount</span>
+          <input type="text" inputmode="decimal" value="120.00 MAD" class="min-h-[48px] px-lg py-sm rounded-md border border-light-outline bg-light-surface-container-lowest text-headline-md font-headline tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-sm" role="group" aria-label="Direction">
+          <button type="button" aria-pressed="true" class="min-h-[48px] px-md rounded-md bg-light-owed-to-me-container text-light-on-owed-to-me-container border-2 border-light-owed-to-me inline-flex items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Owes me</span>
+          </button>
+          <button type="button" aria-pressed="false" class="min-h-[48px] px-md rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant inline-flex items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south_west</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">I owe</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Day of month</span>
+          <input type="text" inputmode="numeric" value="1" class="min-h-[48px] px-lg py-sm rounded-md border border-light-outline bg-light-surface-container-lowest text-body-lg tabular-nums text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Posts automatically on the 1st of each month</span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Start date</span>
+            <input type="text" value="01 Dec 2026" class="min-h-[48px] px-md py-sm rounded-md border border-light-outline bg-light-surface-container-lowest text-body-md tabular-nums text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">End date (optional)</span>
+            <input type="text" placeholder="Ongoing" class="min-h-[48px] px-md py-sm rounded-md border border-light-outline bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+          </label>
+        </div>
+
+        <!-- Pause Toggle -->
+        <div class="min-h-[56px] px-lg py-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-md">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Pause monthly charge</span>
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Skip automatic entries until resumed</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Pause monthly charge" class="w-12 h-7 rounded-full bg-light-surface-container-highest border border-light-outline p-xs flex items-center transition-colors">
+            <span class="w-5 h-5 rounded-full bg-light-outline"></span>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <footer class="sticky bottom-0 p-lg bg-light-surface border-t border-light-outline-variant flex gap-sm">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 min-h-[48px] px-lg rounded-md border border-light-outline text-light-on-surface hover:bg-light-surface-container-low">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+      </button>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 min-h-[48px] px-lg rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save charge</span>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>

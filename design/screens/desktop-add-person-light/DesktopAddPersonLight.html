@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Desktop Add Person Dialog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex items-center justify-center p-xl bg-light-scrim/40">
+    <dialog open data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="dlg-person" class="static w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-xl text-light-on-surface flex flex-col gap-lg">
+      <header class="flex items-start justify-between gap-md">
+        <h1 id="dlg-person" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Add person</h1>
+        <button type="button" aria-label="Close dialog" class="min-h-[48px] min-w-[48px] -mt-sm -mr-sm rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </header>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Name</span>
+        <input type="text" value="Elena Rostova" class="min-h-[48px] px-lg rounded-md border border-light-outline bg-light-surface-container-lowest text-body-lg text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </label>
+
+      <label class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Note (optional)</span>
+        <input type="text" value="Work lunch &amp; train tickets" class="min-h-[48px] px-lg rounded-md border border-light-outline bg-light-surface-container-lowest text-body-lg text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      </label>
+
+      <div class="pt-md border-t border-light-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Starting balance (optional)</span>
+        <div class="grid grid-cols-2 gap-sm">
+          <input type="text" inputmode="decimal" value="50.00 MAD" aria-label="Starting amount" class="min-h-[48px] px-lg rounded-md border border-light-outline bg-light-surface-container-lowest text-title-md font-title tabular-nums text-light-on-surface">
+          <div class="grid grid-cols-2 gap-xs">
+            <button type="button" aria-pressed="true" class="min-h-[48px] rounded-md bg-light-owed-to-me-container text-light-on-owed-to-me-container border-2 border-light-owed-to-me text-label-md font-label">Owes me</button>
+            <button type="button" aria-pressed="false" class="min-h-[48px] rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline-variant text-label-md font-label">I owe</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" class="min-h-[48px] px-lg rounded-md border border-light-outline text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" class="min-h-[48px] px-xl rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save person</span>
+        </button>
+      </footer>
+    </dialog>
+  </div>
+</body>
+</html>

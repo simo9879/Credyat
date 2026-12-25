@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Debts — Notebook Ledger Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-xl max-w-5xl mx-auto">
+
+  <header class="mb-2xl border-b border-light-outline-variant pb-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-sm">Card</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Flat, tonal containers for summary totals and monthly charge blocks. Never nest cards inside cards.
+    </p>
+  </header>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">elevated (tonal summary)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used for the top "Owed to me" and "I owe" summary totals on People home.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg max-w-xl">
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-lg bg-light-owed-to-me-container text-light-on-owed-to-me-container border border-light-outline-variant">
+        <header class="mb-xs">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md">Total owed to me</h3>
+        </header>
+        <div>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">+1,425.00 MAD</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">action (monthly charge block)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Used for recurring monthly charge summaries with explicit edit or pause actions.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-md">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">+120.00 MAD / month</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">1st of month · Next: 01 Jan 2027</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-light-owed-to-me-container text-light-on-owed-to-me-container">Active</span>
+        </header>
+        <footer class="flex items-center gap-sm pt-xs">
+          <button type="button" class="min-h-[48px] px-lg rounded-md border border-light-outline text-light-on-surface hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit charge</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">interactive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Interactive cards with default, hover, focused, and disabled states.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg max-w-2xl">
+      <!-- COMPONENT: card-interactive -->
+      <a href="#person" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block p-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <header class="mb-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Maya Patel</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-owed-to-me">Owes me +145.00 MAD</p>
+        </header>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div role="button" tabindex="0" aria-disabled="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-lg rounded-lg bg-light-surface-container border border-light-outline-variant opacity-50 cursor-not-allowed">
+        <header class="mb-xs">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface-variant">Disabled state</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Unavailable offline</p>
+        </header>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

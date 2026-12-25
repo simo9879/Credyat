@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Debts — Notebook Ledger Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-xl max-w-5xl mx-auto">
+
+  <header class="mb-2xl border-b border-light-outline-variant pb-lg">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-sm">Input Field</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Outlined Material 3 text inputs for person names, optional notes, dates, and search, with 48dp minimum height.
+    </p>
+  </header>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">text</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Standard labeled input across default, hover, focused, filled, error, and disabled states.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xl">
+      <div class="flex flex-col gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Name</span>
+          <input type="text" placeholder="e.g. Maya Patel" aria-describedby="input-field-text-1-hint" class="min-h-[48px] px-lg py-sm rounded-md border border-light-outline bg-light-surface-container-lowest text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          <span id="input-field-text-1-hint" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Person or household name</span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Hover</span>
+        <!-- COMPONENT: input-field-text-hover -->
+        <label data-component-id="input-field-text-hover" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Name</span>
+          <input type="text" placeholder="e.g. Maya Patel" class="min-h-[48px] px-lg py-sm rounded-md border border-light-on-surface bg-light-surface-container-lowest text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Hover border intensifies</span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Focused</span>
+        <!-- COMPONENT: input-field-text-focused -->
+        <label data-component-id="input-field-text-focused" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Name</span>
+          <input type="text" value="Maya" class="min-h-[48px] px-lg py-sm rounded-md border-2 border-light-primary bg-light-surface-container-lowest text-body-lg text-light-on-surface outline-none">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Active keyboard focus</span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Error</span>
+        <!-- COMPONENT: input-field-text-error -->
+        <label data-component-id="input-field-text-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-error">Name</span>
+          <input type="text" placeholder="Enter a name" aria-invalid="true" aria-describedby="input-text-1-error" class="min-h-[48px] px-lg py-sm rounded-md border-2 border-light-error bg-light-surface-container-lowest text-body-lg text-light-on-surface outline-none">
+          <span id="input-text-1-error" role="alert" data-design-text-token="body-md" class="text-body-md text-light-error">Enter a name before saving</span>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: input-field-text-disabled -->
+        <label data-component-id="input-field-text-disabled" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">End date</span>
+          <input type="text" value="No end date" disabled class="min-h-[48px] px-lg py-sm rounded-md border border-light-outline-variant bg-light-surface-container text-body-lg text-light-on-surface-variant cursor-not-allowed">
+          <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Locked while ongoing</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-2xl">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-xs">with-icon (search)</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-lg">
+      Use for filtering the people list on both phone and desktop.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+        <span class="sr-only" data-design-text-token="label-md">Search people</span>
+        <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-lg pointer-events-none">search</span>
+        <input type="search" placeholder="Search people..." class="w-full min-h-[48px] pl-3xl pr-lg py-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none">
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

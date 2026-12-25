@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Maya Patel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto flex flex-col justify-between bg-light-surface">
+    <div>
+      <!-- Contextual Header -->
+      <header class="px-sm pt-md pb-sm flex items-center justify-between gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to people" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit person" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[22px]">edit</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Archive person" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[22px]">archive</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete person" class="min-h-[48px] min-w-[48px] rounded-full text-light-error flex items-center justify-center hover:bg-light-error-container">
+            <span class="material-symbols-outlined text-[22px]">delete</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Person Balance Header -->
+      <section class="px-lg pt-sm pb-lg border-b border-light-outline-variant">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface mb-xs">Maya Patel</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant mb-lg">Shared apartment utilities &amp; groceries</p>
+        <div class="flex items-baseline justify-between gap-md">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-owed-to-me block mb-xs">Owes me</span>
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums text-light-owed-to-me block">+145.00 MAD</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly Charge Section -->
+      <section class="px-lg py-lg border-b border-light-outline-variant">
+        <div class="flex items-center justify-between mb-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Monthly charge</h2>
+          <button type="button" class="min-h-[48px] px-sm text-label-lg font-label text-light-primary hover:underline">Edit</button>
+        </div>
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-md">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-on-surface block">+120.00 MAD · Owes me</span>
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">1st of month · Next: 01 Jan 2027</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-light-owed-to-me-container text-light-on-owed-to-me-container shrink-0">Active</span>
+        </article>
+      </section>
+
+      <!-- History (Newest First) -->
+      <main class="px-lg py-lg pb-3xl">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mb-sm">History</h2>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <li class="px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-lowest">
+            <div class="min-w-0">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">24 Dec 2026</span>
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant truncate">Dinner split</span>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">Balance: +145.00 MAD</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+25.00 MAD</span>
+          </li>
+          <li class="px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-low">
+            <div class="min-w-0">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">event_repeat</span>
+                <span data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">01 Dec 2026</span>
+                <span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-sm bg-light-surface-container-high text-light-on-surface-variant">Auto</span>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">Balance: +120.00 MAD</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+120.00 MAD</span>
+          </li>
+          <li class="px-lg py-md flex items-center justify-between gap-md bg-light-surface-container-lowest">
+            <div class="min-w-0">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="body-md" class="text-body-md font-medium text-light-on-surface">18 Nov 2026</span>
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant truncate">Bank transfer</span>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">Balance: 0.00 MAD</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-i-owe shrink-0">-80.00 MAD</span>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <!-- Thumb-Zone Primary Actions -->
+    <footer class="sticky bottom-0 px-lg py-lg bg-light-surface border-t border-light-outline-variant grid grid-cols-2 gap-md">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[48px] px-lg py-md rounded-md bg-light-owed-to-me-container text-light-on-owed-to-me-container border border-light-outline-variant inline-flex items-center justify-center gap-sm hover:opacity-90">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">north_east</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">I gave</span>
+      </button>
+      <button data-component-id="button-with-icon-received" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[48px] px-lg py-md rounded-md bg-light-i-owe-container text-light-on-i-owe-container border border-light-outline-variant inline-flex items-center justify-center gap-sm hover:opacity-90">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">I received</span>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>

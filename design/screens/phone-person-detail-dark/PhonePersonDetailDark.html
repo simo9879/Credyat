@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — Maya Patel (Dark &amp; Undo)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto flex flex-col justify-between bg-dark-surface">
+    <div>
+      <!-- Contextual Header -->
+      <header class="px-sm pt-md pb-sm flex items-center justify-between gap-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to people" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <div class="flex items-center gap-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit person" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[22px]">edit</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Archive person" class="min-h-[48px] min-w-[48px] rounded-full text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[22px]">archive</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Delete person" class="min-h-[48px] min-w-[48px] rounded-full text-dark-error flex items-center justify-center hover:bg-dark-error-container">
+            <span class="material-symbols-outlined text-[22px]">delete</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Person Balance Header -->
+      <section class="px-lg pt-sm pb-lg border-b border-dark-outline-variant">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface mb-xs">Maya Patel</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant mb-lg">Shared apartment utilities &amp; groceries</p>
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-owed-to-me block mb-xs">Owes me</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums text-dark-owed-to-me block">+120.00 MAD</span>
+        </div>
+      </section>
+
+      <!-- Monthly Charge Section (Paused state shown) -->
+      <section class="px-lg py-lg border-b border-dark-outline-variant">
+        <div class="flex items-center justify-between mb-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Monthly charge</h2>
+          <button type="button" class="min-h-[48px] px-sm text-label-lg font-label text-dark-primary hover:underline">Edit</button>
+        </div>
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-md">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface block">+120.00 MAD · Owes me</span>
+            <span data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant">1st of month · Paused</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Paused</span>
+        </article>
+      </section>
+
+      <!-- History -->
+      <main class="px-lg py-lg pb-3xl">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant mb-sm">History</h2>
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="border border-dark-outline-variant rounded-lg divide-y divide-dark-outline-variant bg-dark-surface-container-low overflow-hidden">
+          <li class="px-lg py-md flex items-center justify-between gap-md bg-dark-surface-container">
+            <div class="min-w-0">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">event_repeat</span>
+                <span data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">01 Dec 2026</span>
+                <span data-design-text-token="label-sm" class="text-label-sm px-sm py-xs rounded-sm bg-dark-surface-container-highest text-dark-on-surface-variant">Auto</span>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-variant tabular-nums">Balance: +120.00 MAD</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-owed-to-me shrink-0">+120.00 MAD</span>
+          </li>
+          <li class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="min-w-0">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">18 Nov 2026</span>
+                <span data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant truncate">Bank transfer</span>
+              </div>
+              <span data-design-text-token="label-sm" class="text-label-sm text-dark-on-surface-variant tabular-nums">Balance: 0.00 MAD</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-i-owe shrink-0">-80.00 MAD</span>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <!-- Undo Snackbar + Thumb-Zone Actions -->
+    <footer class="sticky bottom-0 px-lg pt-sm pb-lg bg-dark-surface border-t border-dark-outline-variant flex flex-col gap-md">
+      <div role="status" class="px-lg py-sm rounded-md bg-dark-inverse-surface text-dark-inverse-on-surface flex items-center justify-between gap-md">
+        <span data-design-text-token="body-md" class="text-body-md">Record deleted</span>
+        <button type="button" class="min-h-[48px] px-sm font-label text-label-lg text-dark-inverse-primary hover:underline">Undo</button>
+      </div>
+      <div class="grid grid-cols-2 gap-md">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[48px] px-lg py-md rounded-md bg-dark-owed-to-me-container text-dark-on-owed-to-me-container border border-dark-outline-variant inline-flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">north_east</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I gave</span>
+        </button>
+        <button data-component-id="button-with-icon-received" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[48px] px-lg py-md rounded-md bg-dark-i-owe-container text-dark-on-i-owe-container border border-dark-outline-variant inline-flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">south_west</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">I received</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

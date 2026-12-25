@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debts — People</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto flex flex-col justify-between bg-light-surface">
+    <div>
+      <!-- Top Bar -->
+      <header class="px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Debts</h1>
+          <span role="status" class="inline-flex items-center gap-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Synced</span>
+          </span>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="min-h-[48px] min-w-[48px] rounded-full text-light-on-surface flex items-center justify-center hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+        </button>
+      </header>
+
+      <!-- Summary Totals -->
+      <section aria-label="Balance summary" class="px-lg py-sm grid grid-cols-2 gap-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-lg bg-light-owed-to-me-container text-light-on-owed-to-me-container border border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md block mb-xs">Owed to me</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums block">+645.00 MAD</span>
+        </article>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-lg bg-light-i-owe-container text-light-on-i-owe-container border border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md block mb-xs">I owe</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums block">-60.50 MAD</span>
+        </article>
+      </section>
+
+      <!-- Search -->
+      <div class="px-lg py-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+          <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search people</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-lg pointer-events-none">search</span>
+          <input type="search" placeholder="Search people..." class="w-full min-h-[48px] pl-3xl pr-lg py-sm rounded-md border border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+      </div>
+
+      <!-- People List -->
+      <main class="px-lg pt-sm pb-3xl">
+        <div class="flex items-center justify-between mb-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">People (5)</h2>
+        </div>
+        <nav aria-label="People">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <li>
+              <a href="#maya" class="min-h-[68px] px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Maya Patel</span>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" title="Monthly charge active">event_repeat</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-owed-to-me">Owes me</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+145.00 MAD</span>
+              </a>
+            </li>
+            <li>
+              <a href="#jonah" class="min-h-[68px] px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary">
+                <div class="min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block truncate">Jonah Lindqvist</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-i-owe">I owe</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-i-owe shrink-0">-42.50 MAD</span>
+              </a>
+            </li>
+            <li>
+              <a href="#alexandrina" class="min-h-[68px] px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface break-words">Alexandrina Konstantopoulos-Vandenberg</span>
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" title="Monthly charge active">event_repeat</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-owed-to-me">Owes me</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-owed-to-me shrink-0">+1,248,500.00 MAD</span>
+              </a>
+            </li>
+            <li>
+              <a href="#samira" class="min-h-[68px] px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary">
+                <div class="min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block truncate">Samira Haddad</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-i-owe">I owe</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-i-owe shrink-0">-18.00 MAD</span>
+              </a>
+            </li>
+            <li>
+              <a href="#priya" class="min-h-[68px] px-lg py-md flex items-center justify-between gap-md hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-light-primary">
+                <div class="min-w-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block truncate">Priya Nair</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Settled</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-light-on-surface-variant shrink-0">0.00 MAD</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </main>
+    </div>
+
+    <!-- Bottom Thumb-Zone Action -->
+    <footer class="sticky bottom-0 px-lg py-lg bg-light-surface border-t border-light-outline-variant flex justify-end">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-xl py-md rounded-md bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Add person</span>
+      </button>
+    </footer>
+  </div>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

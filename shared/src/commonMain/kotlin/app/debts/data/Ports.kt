@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 
 interface LocalFiles {
     fun read(name: String): String?
+
     fun write(name: String, text: String)
 
     /** Keeps an unreadable file under another name instead of overwriting it. */
@@ -14,8 +15,11 @@ interface LocalFiles {
 interface Remote {
     /** Signs in, asking the user if needed, and returns the account's email. */
     suspend fun connect(): String
+
     suspend fun readAll(): Map<String, String>
+
     suspend fun write(name: String, text: String)
+
     suspend fun disconnect()
 }
 
@@ -24,7 +28,11 @@ class OfflineException(cause: Throwable? = null) : Exception("No connection", ca
 /** [message] is shown to the user as is. */
 class SignInException(message: String) : Exception(message)
 
-enum class ThemeChoice { System, Light, Dark }
+enum class ThemeChoice {
+    System,
+    Light,
+    Dark,
+}
 
 /** Settings for this device only. */
 @Serializable

@@ -26,23 +26,44 @@ fun App(viewModel: DebtsViewModel) {
                 val wide = maxWidth >= 720.dp
                 // On a phone these forms fill the screen; on desktop they open as dialogs over it.
                 val dialog = viewModel.dialog
-                val fullScreenForm = !wide && (dialog is DialogUiState.PersonForm || dialog is DialogUiState.ChargeForm)
+                val fullScreenForm =
+                    !wide &&
+                        (dialog is DialogUiState.PersonForm || dialog is DialogUiState.ChargeForm)
 
                 OnBack(app.canGoBack, actions::back)
 
                 when {
                     fullScreenForm -> DialogHost(dialog, actions, wide)
                     app.settingsOpen -> SettingsScreen(viewModel.settings, actions, wide)
-                    wide -> Row {
-                        PeoplePane(viewModel.people, actions, wide = true, Modifier.width(404.dp).background(MaterialTheme.colorScheme.surfaceContainerLow))
-                        VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
-                        PersonPane(viewModel.person, actions, wide = true, Modifier.weight(1f))
-                    }
-                    app.personOpen -> PersonPane(viewModel.person, actions, wide = false, Modifier.fillMaxSize())
-                    else -> PeoplePane(viewModel.people, actions, wide = false, Modifier.fillMaxSize())
+                    wide ->
+                        Row {
+                            PeoplePane(
+                                viewModel.people,
+                                actions,
+                                wide = true,
+                                Modifier.width(404.dp)
+                                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
+                            )
+                            VerticalDivider(
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                            )
+                            PersonPane(viewModel.person, actions, wide = true, Modifier.weight(1f))
+                        }
+                    app.personOpen ->
+                        PersonPane(viewModel.person, actions, wide = false, Modifier.fillMaxSize())
+                    else ->
+                        PeoplePane(viewModel.people, actions, wide = false, Modifier.fillMaxSize())
                 }
                 if (!fullScreenForm) DialogHost(dialog, actions, wide)
-                app.notice?.let { NoticeBar(it, actions::undo, wide, Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter)) }
+                app.notice?.let {
+                    NoticeBar(
+                        it,
+                        actions::undo,
+                        wide,
+                        Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter),
+                    )
+                }
             }
         }
     }
@@ -53,16 +74,31 @@ private fun NoticeBar(notice: NoticeUi, onUndo: () -> Unit, wide: Boolean, modif
     val c = MaterialTheme.colorScheme
     Surface(
         // Sits above the buttons at the bottom of the phone screens.
-        modifier.padding(16.dp).padding(bottom = if (wide) 16.dp else 76.dp)
+        modifier
+            .padding(16.dp)
+            .padding(bottom = if (wide) 16.dp else 76.dp)
             .then(if (wide) Modifier.widthIn(max = 420.dp) else Modifier.fillMaxWidth())
             .semantics { liveRegion = LiveRegionMode.Polite },
-        MediumShape, c.inverseSurface, c.inverseOnSurface,
+        MediumShape,
+        c.inverseSurface,
+        c.inverseOnSurface,
     ) {
-        Row(Modifier.heightIn(min = 52.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(notice.text, Modifier.weight(1f, fill = !wide).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyMedium)
+        Row(
+            Modifier.heightIn(min = 52.dp).padding(start = 16.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                notice.text,
+                Modifier.weight(1f, fill = !wide).padding(vertical = 12.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             if (notice.canUndo) {
                 TextButton(onUndo, Modifier.heightIn(min = 48.dp)) {
-                    Text("Undo", style = MaterialTheme.typography.labelLarge, color = c.inversePrimary)
+                    Text(
+                        "Undo",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = c.inversePrimary,
+                    )
                 }
             }
         }

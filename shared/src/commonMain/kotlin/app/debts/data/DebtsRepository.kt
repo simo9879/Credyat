@@ -1,5 +1,8 @@
 package app.debts.data
 
+import kotlin.time.Clock
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -16,13 +19,12 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import kotlinx.serialization.json.Json
-import kotlin.time.Clock
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
 sealed interface SyncState {
     data object Idle : SyncState
+
     data object Syncing : SyncState
+
     data object Offline : SyncState
 
     /** [reason] is null when Google Drive gave no useful explanation. */
@@ -39,7 +41,9 @@ data class DebtsData(
 /** Things that happen in the background and are worth telling the user about. */
 sealed interface DataEvent {
     data class UnreadableFile(val name: String) : DataEvent
+
     data object DisconnectedLocally : DataEvent
+
     data object Restored : DataEvent
 }
 
@@ -47,8 +51,7 @@ private const val LEDGER = "ledger.json"
 private const val PREFS = "prefs.json"
 private const val REMOTE_PREFIX = "ledger-"
 
-@OptIn(ExperimentalUuidApi::class)
-private fun newId() = Uuid.random().toHexString()
+@OptIn(ExperimentalUuidApi::class) private fun newId() = Uuid.random().toHexString()
 
 /** Stores the ledger and keeps it in sync with Drive. Must only be used from the main thread. */
 class DebtsRepository(
@@ -56,26 +59,37 @@ class DebtsRepository(
     private val remote: Remote,
     private val scope: CoroutineScope,
     private val clock: () -> Long = { Clock.System.now().toEpochMilliseconds() },
-    private val currentDate: () -> LocalDate = { Clock.System.todayIn(TimeZone.currentSystemDefault()) },
+    private val currentDate: () -> LocalDate = {
+        Clock.System.todayIn(TimeZone.currentSystemDefault())
+    },
 ) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     // Buffered, because a file can turn out to be unreadable before anyone is listening.
     private val eventChannel = Channel<DataEvent>(Channel.UNLIMITED)
     val events: Flow<DataEvent> = eventChannel.receiveAsFlow()
 
-    private val state = MutableStateFlow(
-        DebtsData(
-            prefs = load<Prefs>(PREFS) ?: Prefs(deviceId = newId()),
-            ledger = load<Ledger>(LEDGER) ?: Ledger(),
-            today = currentDate(),
-        ),
-    )
+    private val state =
+        MutableStateFlow(
+            DebtsData(
+                prefs = load<Prefs>(PREFS) ?: Prefs(deviceId = newId()),
+                ledger = load<Ledger>(LEDGER) ?: Ledger(),
+                today = currentDate(),
+            ),
+        )
     val data: StateFlow<DebtsData> = state.asStateFlow()
 
-    private val ledger get() = state.value.ledger
-    private val prefs get() = state.value.prefs
-    private val today get() = state.value.today
+    private val ledger
+        get() = state.value.ledger
+
+    private val prefs
+        get() = state.value.prefs
+
+    private val today
+        get() = state.value.today
 
     private var pendingSync: Job? = null
     private var running: Job? = null
@@ -96,7 +110,9 @@ class DebtsRepository(
         }
     }
 
-    /** Adds due charges and syncs. Called on start, when the app is reopened, and every few minutes. */
+    /**
+     * Adds due charges and syncs. Called on start, when the app is reopened, and every few minutes.
+     */
     fun refresh() {
         state.update { it.copy(today = currentDate()) }
         save(ledger.withDueCharges(today), syncAfter = false)
@@ -109,7 +125,10 @@ class DebtsRepository(
         state.update { it.copy(ledger = new) }
         if (syncAfter) {
             pendingSync?.cancel()
-            pendingSync = scope.launch { delay(2_000); sync() }
+            pendingSync = scope.launch {
+                delay(2_000)
+                sync()
+            }
         }
     }
 
@@ -124,11 +143,23 @@ class DebtsRepository(
     fun savePerson(id: String?, name: String, note: String, startingBalance: Long = 0): String {
         val now = clock()
         val current = id?.let { ledger.people[it] }
-        val person = current?.copy(name = name.trim(), note = note.trim(), updatedAt = after(current, now))
-            ?: Person(newId(), name.trim(), note.trim(), createdAt = now, updatedAt = now)
+        val person =
+            current?.copy(name = name.trim(), note = note.trim(), updatedAt = after(current, now))
+                ?: Person(newId(), name.trim(), note.trim(), createdAt = now, updatedAt = now)
         var next = ledger.with(person)
         if (startingBalance != 0L) {
-            next = next.with(Record(newId(), person.id, startingBalance, today, "Starting balance", createdAt = now, updatedAt = now))
+            next =
+                next.with(
+                    Record(
+                        newId(),
+                        person.id,
+                        startingBalance,
+                        today,
+                        "Starting balance",
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
+                )
         }
         save(next)
         return person.id
@@ -139,7 +170,13 @@ class DebtsRepository(
         val now = clock()
         var next = ledger.with(person.copy(archived = archived, updatedAt = after(person, now)))
         // Months spent archived are skipped, the same as a pause.
-        if (!archived) ledger.chargesOf(personId).forEach { next = next.with(it.copy(activeFrom = maxOf(today, it.start), updatedAt = after(it, now))) }
+        if (!archived)
+            ledger.chargesOf(personId).forEach {
+                next =
+                    next.with(
+                        it.copy(activeFrom = maxOf(today, it.start), updatedAt = after(it, now)),
+                    )
+            }
         save(next.withDueCharges(today))
     }
 
@@ -151,8 +188,21 @@ class DebtsRepository(
         val current = id?.let { ledger.records[it] }
         save(
             ledger.with(
-                current?.copy(amount = amount, date = date, note = note.trim(), updatedAt = after(current, now))
-                    ?: Record(newId(), personId, amount, date, note.trim(), createdAt = now, updatedAt = now),
+                current?.copy(
+                    amount = amount,
+                    date = date,
+                    note = note.trim(),
+                    updatedAt = after(current, now),
+                )
+                    ?: Record(
+                        newId(),
+                        personId,
+                        amount,
+                        date,
+                        note.trim(),
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
             ),
         )
     }
@@ -165,17 +215,44 @@ class DebtsRepository(
     }
 
     /** The charge as it would be saved. Also used to preview how many entries saving adds. */
-    fun draftCharge(personId: String, id: String?, amount: Long, day: Int, start: LocalDate, end: LocalDate?, paused: Boolean, name: String = ""): Charge {
-        val current = id?.let { ledger.charges[it] }
-            ?: return Charge(newId(), personId, amount, day, start, end, paused, name = name.trim(), updatedAt = clock())
-        val activeFrom = when {
-            current.start != start -> start
-            current.paused && !paused -> maxOf(today, start)
-            else -> current.activeFrom
-        }
+    fun draftCharge(
+        personId: String,
+        id: String?,
+        amount: Long,
+        day: Int,
+        start: LocalDate,
+        end: LocalDate?,
+        paused: Boolean,
+        name: String = "",
+    ): Charge {
+        val current =
+            id?.let { ledger.charges[it] }
+                ?: return Charge(
+                    newId(),
+                    personId,
+                    amount,
+                    day,
+                    start,
+                    end,
+                    paused,
+                    name = name.trim(),
+                    updatedAt = clock(),
+                )
+        val activeFrom =
+            when {
+                current.start != start -> start
+                current.paused && !paused -> maxOf(today, start)
+                else -> current.activeFrom
+            }
         return current.copy(
-            amount = amount, day = day, start = start, end = end, paused = paused,
-            activeFrom = activeFrom, name = name.trim(), updatedAt = after(current, clock()),
+            amount = amount,
+            day = day,
+            start = start,
+            end = end,
+            paused = paused,
+            activeFrom = activeFrom,
+            name = name.trim(),
+            updatedAt = after(current, clock()),
         )
     }
 
@@ -228,29 +305,36 @@ class DebtsRepository(
         if (running?.isActive == true) {
             // Try again once the current run is done, so a late edit is not left behind.
             pendingSync?.cancel()
-            pendingSync = scope.launch { running?.join(); runSync(block) }
+            pendingSync = scope.launch {
+                running?.join()
+                runSync(block)
+            }
             return
         }
         running = scope.launch {
             state.update { it.copy(sync = SyncState.Syncing) }
-            val result = try {
-                block()
-                SyncState.Idle
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: OfflineException) {
-                SyncState.Offline
-            } catch (e: SignInException) {
-                SyncState.Failed(e.message)
-            } catch (e: Exception) {
-                SyncState.Failed(null)
-            }
+            val result =
+                try {
+                    block()
+                    SyncState.Idle
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: OfflineException) {
+                    SyncState.Offline
+                } catch (e: SignInException) {
+                    SyncState.Failed(e.message)
+                } catch (e: Exception) {
+                    SyncState.Failed(null)
+                }
             state.update { it.copy(sync = result) }
         }
     }
 
     private suspend fun readRemote(): Map<String, Ledger> =
-        remote.readAll().filterKeys { it.startsWith(REMOTE_PREFIX) }.mapValues { json.decodeFromString<Ledger>(it.value) }
+        remote
+            .readAll()
+            .filterKeys { it.startsWith(REMOTE_PREFIX) }
+            .mapValues { json.decodeFromString<Ledger>(it.value) }
 
     /** Each device writes only its own file, so two devices can never overwrite each other. */
     private suspend fun exchange() {

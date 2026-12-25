@@ -1,12 +1,13 @@
 package app.debts.data
 
+import kotlin.math.abs
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
-import kotlin.math.abs
 
 const val CURRENCY = "MAD"
 
-private val months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+private val months =
+    listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 private fun group(digits: String) = digits.reversed().chunked(3).joinToString(",").reversed()
 
@@ -44,10 +45,12 @@ fun parseAmount(text: String): Long {
 fun formatDate(date: LocalDate): String =
     "${date.day.toString().padStart(2, '0')} ${months[date.month.number - 1]} ${date.year}"
 
-fun ordinal(n: Int): String = "$n" + when {
-    n % 100 in 11..13 -> "th"
-    n % 10 == 1 -> "st"
-    n % 10 == 2 -> "nd"
-    n % 10 == 3 -> "rd"
-    else -> "th"
-}
+fun ordinal(n: Int): String =
+    "$n" +
+        when {
+            n % 100 in 11..13 -> "th"
+            n % 10 == 1 -> "st"
+            n % 10 == 2 -> "nd"
+            n % 10 == 3 -> "rd"
+            else -> "th"
+        }

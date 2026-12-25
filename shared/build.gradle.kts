@@ -12,9 +12,10 @@ kotlin {
     androidLibrary {
         namespace = "app.debts.shared"
         compileSdk {
-            version = release(libs.versions.compileSdk.get().toInt()) {
-                minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
-            }
+            version =
+                release(libs.versions.compileSdk.get().toInt()) {
+                    minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+                }
         }
         minSdk = libs.versions.minSdk.get().toInt()
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }

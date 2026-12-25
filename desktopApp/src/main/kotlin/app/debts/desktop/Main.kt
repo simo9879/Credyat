@@ -13,14 +13,16 @@ import app.debts.data.DriveRemote
 import app.debts.data.FileStore
 import app.debts.presentation.DebtsViewModel
 import app.debts.ui.App
-import kotlinx.coroutines.MainScope
 import java.awt.Dimension
 import java.io.File
 import java.io.RandomAccessFile
 import kotlin.system.exitProcess
+import kotlinx.coroutines.MainScope
 
 private fun folder(variable: String, fallback: String): File {
-    val base = System.getenv(variable)?.takeIf { it.startsWith("/") } ?: "${System.getProperty("user.home")}/$fallback"
+    val base =
+        System.getenv(variable)?.takeIf { it.startsWith("/") }
+            ?: "${System.getProperty("user.home")}/$fallback"
     return File(base, "debts").apply { mkdirs() }
 }
 
@@ -47,7 +49,10 @@ fun main() {
             onPreviewKeyEvent = {
                 val key = shortcuts[it.key]
                 when {
-                    it.type != KeyEventType.KeyUp || it.isCtrlPressed || it.isAltPressed || it.isMetaPressed -> false
+                    it.type != KeyEventType.KeyUp ||
+                        it.isCtrlPressed ||
+                        it.isAltPressed ||
+                        it.isMetaPressed -> false
                     key != null -> viewModel.shortcut(key)
                     else -> false
                 }

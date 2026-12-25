@@ -14,10 +14,10 @@ import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** Google Play services keeps the sign-in, so the app never stores a token. */
 class AndroidAuth(context: Context) : GoogleAuth {
@@ -32,34 +32,46 @@ class AndroidAuth(context: Context) : GoogleAuth {
     }
 
     override suspend fun accessToken(interactive: Boolean): String = translatingErrors {
-        val request = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(DRIVE_SCOPE))).build()
+        val request =
+            AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(DRIVE_SCOPE))).build()
         var result = client.authorize(request).await()
         if (result.hasResolution()) {
             val show = showConsent
-            if (!interactive || show == null) throw SignInException("Google sign-in is needed again.")
+            if (!interactive || show == null)
+                throw SignInException("Google sign-in is needed again.")
             val waiting = CompletableDeferred<Intent?>().also { answer = it }
             show(result.pendingIntent!!)
-            result = client.getAuthorizationResultFromIntent(waiting.await() ?: throw SignInException("Google sign-in was cancelled."))
+            result =
+                client.getAuthorizationResultFromIntent(
+                    waiting.await() ?: throw SignInException("Google sign-in was cancelled."),
+                )
         }
         result.accessToken ?: throw SignInException("Google did not grant access to Drive.")
     }
 
     override suspend fun forget(token: String) {
-        translatingErrors { client.clearToken(ClearTokenRequest.builder().setToken(token).build()).await() }
+        translatingErrors {
+            client.clearToken(ClearTokenRequest.builder().setToken(token).build()).await()
+        }
     }
 
     override suspend fun signOut() = Unit
 
-    private suspend fun <T> translatingErrors(block: suspend () -> T): T = try {
-        block()
-    } catch (e: ApiException) {
-        throw when (e.statusCode) {
-            CommonStatusCodes.NETWORK_ERROR, CommonStatusCodes.TIMEOUT -> OfflineException(e)
-            CommonStatusCodes.CANCELED -> SignInException("Google sign-in was cancelled.")
-            CommonStatusCodes.DEVELOPER_ERROR -> SignInException("This build is not registered in your Google Cloud project. See the README.")
-            else -> SignInException("Google sign-in failed (code ${e.statusCode}).")
+    private suspend fun <T> translatingErrors(block: suspend () -> T): T =
+        try {
+            block()
+        } catch (e: ApiException) {
+            throw when (e.statusCode) {
+                CommonStatusCodes.NETWORK_ERROR,
+                CommonStatusCodes.TIMEOUT -> OfflineException(e)
+                CommonStatusCodes.CANCELED -> SignInException("Google sign-in was cancelled.")
+                CommonStatusCodes.DEVELOPER_ERROR ->
+                    SignInException(
+                        "This build is not registered in your Google Cloud project. See the README.",
+                    )
+                else -> SignInException("Google sign-in failed (code ${e.statusCode}).")
+            }
         }
-    }
 }
 
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { continuation ->

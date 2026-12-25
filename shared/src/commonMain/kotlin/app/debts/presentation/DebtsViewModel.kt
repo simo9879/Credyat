@@ -19,10 +19,14 @@ private const val REFRESH_EVERY = 5 * 60_000L
 
 private class Notice(val text: String, val undo: (() -> Unit)? = null)
 
-/** Turns the stored data into what the screens show, and what the user does into changes to the data. */
+/**
+ * Turns the stored data into what the screens show, and what the user does into changes to the
+ * data.
+ */
 class DebtsViewModel(
     private val repository: DebtsRepository,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val scope: CoroutineScope =
+        CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
 ) : ViewModel(scope), AppActions {
     private var data by mutableStateOf(repository.data.value)
     private var selected by mutableStateOf<String?>(null)
@@ -66,7 +70,8 @@ class DebtsViewModel(
         }
     }
 
-    private fun <T> derive(calculation: () -> T) = derivedStateOf(structuralEqualityPolicy(), calculation)
+    private fun <T> derive(calculation: () -> T) =
+        derivedStateOf(structuralEqualityPolicy(), calculation)
 
     fun refresh() = repository.refresh()
 
@@ -77,13 +82,15 @@ class DebtsViewModel(
         if (gone(form?.personId)) form = null
     }
 
-    private fun onEvent(event: DataEvent) = show(
-        when (event) {
-            is DataEvent.UnreadableFile -> "${event.name} could not be read. A copy was kept."
-            DataEvent.DisconnectedLocally -> "Disconnected here, but Google could not be reached."
-            DataEvent.Restored -> "Restored from Google Drive"
-        },
-    )
+    private fun onEvent(event: DataEvent) =
+        show(
+            when (event) {
+                is DataEvent.UnreadableFile -> "${event.name} could not be read. A copy was kept."
+                DataEvent.DisconnectedLocally ->
+                    "Disconnected here, but Google could not be reached."
+                DataEvent.Restored -> "Restored from Google Drive"
+            },
+        )
 
     // Notices
 
@@ -113,8 +120,13 @@ class DebtsViewModel(
         }
     }
 
-    override fun openPerson(id: String) { selected = id }
-    override fun openSettings() { settingsOpen = true }
+    override fun openPerson(id: String) {
+        selected = id
+    }
+
+    override fun openSettings() {
+        settingsOpen = true
+    }
 
     /** Desktop shortcuts. Returns true if the key was used. */
     fun shortcut(key: Char): Boolean {
@@ -122,7 +134,8 @@ class DebtsViewModel(
         when (key) {
             'n' -> addPerson()
             '/' -> if (people.hasPeople) focusSearch = true
-            'g', 'r' -> if (selected == null) return false else addRecord(gave = key == 'g')
+            'g',
+            'r' -> if (selected == null) return false else addRecord(gave = key == 'g')
             else -> return false
         }
         return true
@@ -130,17 +143,26 @@ class DebtsViewModel(
 
     // People
 
-    override fun search(query: String) { this.query = query }
+    override fun search(query: String) {
+        this.query = query
+    }
 
     override fun searchFocusChanged(focused: Boolean) {
         searching = focused
         if (focused) focusSearch = false
     }
 
-    override fun toggleArchivedShown() { archivedShown = !archivedShown }
+    override fun toggleArchivedShown() {
+        archivedShown = !archivedShown
+    }
 
-    override fun showPeriod(from: LocalDate, to: LocalDate) { period = from..to }
-    override fun showAllTime() { period = null }
+    override fun showPeriod(from: LocalDate, to: LocalDate) {
+        period = from..to
+    }
+
+    override fun showAllTime() {
+        period = null
+    }
 
     override fun peopleClosed() {
         // The period stays, so you can look at one person after another within it.
@@ -149,7 +171,9 @@ class DebtsViewModel(
         archivedShown = false
     }
 
-    override fun addPerson() { form = Form.OfPerson(null) }
+    override fun addPerson() {
+        form = Form.OfPerson(null)
+    }
 
     // Person
 
@@ -172,9 +196,13 @@ class DebtsViewModel(
         }
     }
 
-    override fun askToDeletePerson() { form = Form.DeletePerson(selected ?: return) }
+    override fun askToDeletePerson() {
+        form = Form.DeletePerson(selected ?: return)
+    }
 
-    override fun addRecord(gave: Boolean) { form = recordForm(selected ?: return, null, gave, data.today) }
+    override fun addRecord(gave: Boolean) {
+        form = recordForm(selected ?: return, null, gave, data.today)
+    }
 
     override fun editRecord(id: String) {
         val record = data.ledger.records[id] ?: return
@@ -188,52 +216,72 @@ class DebtsViewModel(
     // Settings
 
     override fun setTheme(theme: ThemeChoice) = repository.setTheme(theme)
+
     override fun connectDrive() = repository.connect()
+
     override fun disconnectDrive() = repository.disconnect()
-    override fun askToRestore() { form = Form.Restore }
+
+    override fun askToRestore() {
+        form = Form.Restore
+    }
 
     /** After a failure this signs in again, which also covers an expired sign-in. */
-    override fun syncNow() = if (data.sync is SyncState.Failed) repository.connect() else repository.sync()
+    override fun syncNow() =
+        if (data.sync is SyncState.Failed) repository.connect() else repository.sync()
 
     // Dialogs
 
     override fun changeName(name: String) {
-        form = when (val f = form) { is Form.OfPerson -> f.copy(name = name); is Form.OfCharge -> f.copy(name = name); else -> f }
+        form =
+            when (val f = form) {
+                is Form.OfPerson -> f.copy(name = name)
+                is Form.OfCharge -> f.copy(name = name)
+                else -> f
+            }
     }
 
     override fun changeNote(note: String) {
-        form = when (val f = form) {
-            is Form.OfPerson -> f.copy(note = note)
-            is Form.OfRecord -> f.copy(note = note)
-            else -> f
-        }
+        form =
+            when (val f = form) {
+                is Form.OfPerson -> f.copy(note = note)
+                is Form.OfRecord -> f.copy(note = note)
+                else -> f
+            }
     }
 
     override fun changeAmount(text: String) = editAmount { text }
+
     override fun typeAmount(key: Char) = editAmount { it + key }
+
     override fun eraseAmount() = editAmount { it.dropLast(1) }
 
     private fun editAmount(change: (String) -> String) {
         fun next(old: String) = cleanAmount(change(old)) ?: old
-        form = when (val f = form) {
-            is Form.OfPerson -> f.copy(amount = next(f.amount))
-            is Form.OfRecord -> f.copy(amount = next(f.amount))
-            is Form.OfCharge -> f.copy(amount = next(f.amount))
-            else -> f
-        }
+        form =
+            when (val f = form) {
+                is Form.OfPerson -> f.copy(amount = next(f.amount))
+                is Form.OfRecord -> f.copy(amount = next(f.amount))
+                is Form.OfCharge -> f.copy(amount = next(f.amount))
+                else -> f
+            }
     }
 
     override fun changeDirection(positive: Boolean) {
-        form = when (val f = form) {
-            is Form.OfPerson -> f.copy(owesMe = positive)
-            is Form.OfRecord -> f.copy(gave = positive)
-            is Form.OfCharge -> f.copy(owesMe = positive)
-            else -> f
-        }
+        form =
+            when (val f = form) {
+                is Form.OfPerson -> f.copy(owesMe = positive)
+                is Form.OfRecord -> f.copy(gave = positive)
+                is Form.OfCharge -> f.copy(owesMe = positive)
+                else -> f
+            }
     }
 
     override fun changeDate(date: LocalDate) {
-        form = when (val f = form) { is Form.OfRecord -> f.copy(date = date); else -> f }
+        form =
+            when (val f = form) {
+                is Form.OfRecord -> f.copy(date = date)
+                else -> f
+            }
     }
 
     override fun changeDay(text: String) {
@@ -241,18 +289,33 @@ class DebtsViewModel(
     }
 
     override fun changeStart(date: LocalDate) = editCharge { it.copy(start = date) }
+
     override fun changeEnd(date: LocalDate?) = editCharge { it.copy(end = date) }
+
     override fun changePaused(paused: Boolean) = editCharge { it.copy(paused = paused) }
 
     private fun editCharge(change: (Form.OfCharge) -> Form.OfCharge) {
-        form = when (val f = form) { is Form.OfCharge -> change(f); else -> f }
+        form =
+            when (val f = form) {
+                is Form.OfCharge -> change(f)
+                else -> f
+            }
     }
 
     /** Null while the form cannot be saved. */
     private fun chargeFrom(form: Form.OfCharge): Charge? {
         val day = form.dayNumber
         if (day == null || form.signedAmount == 0L || form.endsTooEarly) return null
-        return repository.draftCharge(form.personId, form.id, form.signedAmount, day, form.start, form.end, form.paused, form.name)
+        return repository.draftCharge(
+            form.personId,
+            form.id,
+            form.signedAmount,
+            day,
+            form.start,
+            form.end,
+            form.paused,
+            form.name,
+        )
     }
 
     private fun entriesAddedBy(form: Form): Int =
@@ -297,5 +360,7 @@ class DebtsViewModel(
         form = null
     }
 
-    override fun closeDialog() { form = null }
+    override fun closeDialog() {
+        form = null
+    }
 }

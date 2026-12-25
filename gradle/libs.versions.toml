@@ -9,6 +9,7 @@ coroutines = "1.11.0"
 serialization = "1.13.0"
 datetime = "0.9.1"
 playAuth = "22.0.0"
+spotless = "8.12.0"
 compileSdk = "37"
 compileSdkMinor = "2"
 targetSdk = "36"
@@ -38,3 +39,4 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

@@ -17,15 +17,18 @@ import app.debts.ui.App
 import app.debts.ui.isDark
 
 class MainActivity : ComponentActivity() {
-    private val app get() = application as DebtsApplication
+    private val app
+        get() = application as DebtsApplication
+
     private val viewModel: DebtsViewModel by viewModels {
         viewModelFactory { initializer { DebtsViewModel(app.repository) } }
     }
     private var opened = false
 
-    private val consent = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
-        app.auth.onConsentResult(it.data)
-    }
+    private val consent =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+            app.auth.onConsentResult(it.data)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,7 +38,9 @@ class MainActivity : ComponentActivity() {
             // The theme can be set in the app, so the status bar icons have to follow it.
             val dark = isDark(viewModel.app.theme)
             LaunchedEffect(dark) {
-                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                val bars =
+                    if (dark) SystemBarStyle.dark(Color.TRANSPARENT)
+                    else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(bars, bars)
             }
             App(viewModel)

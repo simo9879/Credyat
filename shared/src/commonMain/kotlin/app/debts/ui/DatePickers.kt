@@ -12,58 +12,111 @@ private const val DAY = 86_400_000L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DatePick(initial: LocalDate, latest: LocalDate? = null, onClear: (() -> Unit)? = null, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = initial.toEpochDays() * DAY,
-        selectableDates = object : SelectableDates {
-            override fun isSelectableDate(utcTimeMillis: Long) = latest == null || utcTimeMillis <= latest.toEpochDays() * DAY
-        },
-    )
+fun DatePick(
+    initial: LocalDate,
+    latest: LocalDate? = null,
+    onClear: (() -> Unit)? = null,
+    onClose: () -> Unit,
+    onPick: (LocalDate) -> Unit,
+) {
+    val state =
+        rememberDatePickerState(
+            initialSelectedDateMillis = initial.toEpochDays() * DAY,
+            selectableDates =
+                object : SelectableDates {
+                    override fun isSelectableDate(utcTimeMillis: Long) =
+                        latest == null || utcTimeMillis <= latest.toEpochDays() * DAY
+                },
+        )
     DatePickerDialog(
         onClose,
         confirmButton = {
-            TextButton({ state.selectedDateMillis?.let { onPick(LocalDate.fromEpochDays(it / DAY)) }; onClose() }) { Text("Choose date") }
+            TextButton(
+                {
+                    state.selectedDateMillis?.let { onPick(LocalDate.fromEpochDays(it / DAY)) }
+                    onClose()
+                },
+            ) {
+                Text("Choose date")
+            }
         },
         dismissButton = {
-            if (onClear != null) TextButton({ onClear(); onClose() }) { Text("No end date") }
+            if (onClear != null)
+                TextButton(
+                    {
+                        onClear()
+                        onClose()
+                    },
+                ) {
+                    Text("No end date")
+                }
             TextButton(onClose) { Text("Cancel") }
         },
-    ) { DatePicker(state) }
+    ) {
+        DatePicker(state)
+    }
 }
 
 /** Picks a first and last day. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PeriodPick(from: LocalDate?, to: LocalDate?, latest: LocalDate, onClose: () -> Unit, onPick: (LocalDate, LocalDate) -> Unit) {
-    val state = rememberDateRangePickerState(
-        initialSelectedStartDateMillis = from?.let { it.toEpochDays() * DAY },
-        initialSelectedEndDateMillis = to?.let { it.toEpochDays() * DAY },
-        initialDisplayedMonthMillis = (from ?: latest).toEpochDays() * DAY,
-        yearRange = 2000..latest.year,
-        selectableDates = object : SelectableDates {
-            override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= latest.toEpochDays() * DAY
-        },
-    )
+fun PeriodPick(
+    from: LocalDate?,
+    to: LocalDate?,
+    latest: LocalDate,
+    onClose: () -> Unit,
+    onPick: (LocalDate, LocalDate) -> Unit,
+) {
+    val state =
+        rememberDateRangePickerState(
+            initialSelectedStartDateMillis = from?.let { it.toEpochDays() * DAY },
+            initialSelectedEndDateMillis = to?.let { it.toEpochDays() * DAY },
+            initialDisplayedMonthMillis = (from ?: latest).toEpochDays() * DAY,
+            yearRange = 2000..latest.year,
+            selectableDates =
+                object : SelectableDates {
+                    override fun isSelectableDate(utcTimeMillis: Long) =
+                        utcTimeMillis <= latest.toEpochDays() * DAY
+                },
+        )
     val first = state.selectedStartDateMillis
     val last = state.selectedEndDateMillis
     DatePickerDialog(
         onClose,
         confirmButton = {
             TextButton(
-                { if (first != null && last != null) onPick(LocalDate.fromEpochDays(first / DAY), LocalDate.fromEpochDays(last / DAY)); onClose() },
+                {
+                    if (first != null && last != null)
+                        onPick(
+                            LocalDate.fromEpochDays(first / DAY),
+                            LocalDate.fromEpochDays(last / DAY),
+                        )
+                    onClose()
+                },
                 enabled = first != null && last != null,
-            ) { Text("Show period") }
+            ) {
+                Text("Show period")
+            }
         },
         dismissButton = { TextButton(onClose) { Text("Cancel") } },
     ) {
         DateRangePicker(
-            state, Modifier.weight(1f),
-            title = { Text("Choose the first and last day", Modifier.padding(start = 24.dp, top = 16.dp), style = MaterialTheme.typography.labelMedium) },
+            state,
+            Modifier.weight(1f),
+            title = {
+                Text(
+                    "Choose the first and last day",
+                    Modifier.padding(start = 24.dp, top = 16.dp),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+            },
             headline = {
-                fun text(millis: Long?, empty: String) = millis?.let { formatDate(LocalDate.fromEpochDays(it / DAY)) } ?: empty
+                fun text(millis: Long?, empty: String) =
+                    millis?.let { formatDate(LocalDate.fromEpochDays(it / DAY)) } ?: empty
                 Text(
                     "${text(first, "First day")} - ${text(last, "Last day")}",
-                    Modifier.padding(start = 24.dp, bottom = 12.dp), style = MaterialTheme.typography.titleMedium,
+                    Modifier.padding(start = 24.dp, bottom = 12.dp),
+                    style = MaterialTheme.typography.titleMedium,
                 )
             },
         )

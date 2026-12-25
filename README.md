@@ -18,6 +18,8 @@ Personal debt and loan tracker for Android and Linux, built with Compose Multipl
 ./gradlew :desktopApp:run              # run on Linux
 ./gradlew :androidApp:installDebug     # install on a connected phone
 ./gradlew :desktopApp:packageDeb       # build a .deb package
+./gradlew spotlessApply                # format the code (ktfmt, Kotlin style)
+./gradlew spotlessCheck                # fail if anything is not formatted
 ```
 
 Needs JDK 21 and the Android SDK 37.2 platform. `local.properties` must contain `sdk.dir`.

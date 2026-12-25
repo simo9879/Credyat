@@ -5,7 +5,11 @@ import kotlinx.datetime.LocalDate
 
 // Everything the screens draw. Amounts and dates are already formatted.
 
-enum class Direction(val label: String) { OwesMe("Owes me"), IOwe("I owe"), Settled("Settled") }
+enum class Direction(val label: String) {
+    OwesMe("Owes me"),
+    IOwe("I owe"),
+    Settled("Settled"),
+}
 
 data class AmountUi(val text: String, val direction: Direction)
 
@@ -19,12 +23,20 @@ data class AppUiState(
 
 data class NoticeUi(val text: String, val canUndo: Boolean)
 
-enum class SyncStatus { NotConnected, Synced, Syncing, Offline, Failed }
+enum class SyncStatus {
+    NotConnected,
+    Synced,
+    Syncing,
+    Offline,
+    Failed,
+}
 
 data class PeriodUi(val from: LocalDate, val to: LocalDate, val text: String)
 
 data class PeopleUiState(
-    /** When set, all amounts count only records in this period, and people without any are hidden. */
+    /**
+     * When set, all amounts count only records in this period, and people without any are hidden.
+     */
     val period: PeriodUi?,
     val latestDate: LocalDate,
     val owedToMe: String,
@@ -41,7 +53,13 @@ data class PeopleUiState(
     val archived: List<PersonRowUi>,
 )
 
-data class PersonRowUi(val id: String, val name: String, val balance: AmountUi, val hasCharge: Boolean, val selected: Boolean)
+data class PersonRowUi(
+    val id: String,
+    val name: String,
+    val balance: AmountUi,
+    val hasCharge: Boolean,
+    val selected: Boolean,
+)
 
 data class PersonUiState(
     val id: String,
@@ -53,9 +71,23 @@ data class PersonUiState(
     val history: List<RecordUi>,
 )
 
-data class ChargeUi(val id: String, val name: String, val amount: String, val schedule: String, val status: String, val running: Boolean)
+data class ChargeUi(
+    val id: String,
+    val name: String,
+    val amount: String,
+    val schedule: String,
+    val status: String,
+    val running: Boolean,
+)
 
-data class RecordUi(val id: String, val date: String, val note: String, val auto: Boolean, val amount: AmountUi, val balanceAfter: String)
+data class RecordUi(
+    val id: String,
+    val date: String,
+    val note: String,
+    val auto: Boolean,
+    val amount: AmountUi,
+    val balanceAfter: String,
+)
 
 data class SettingsUiState(
     val theme: ThemeChoice,

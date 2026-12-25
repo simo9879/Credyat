@@ -18,7 +18,12 @@ class FileStore(private val dir: File) : LocalFiles {
             it.write(text.toByteArray())
             it.fd.sync()
         }
-        Files.move(temp.toPath(), File(dir, name).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+        Files.move(
+            temp.toPath(),
+            File(dir, name).toPath(),
+            StandardCopyOption.REPLACE_EXISTING,
+            StandardCopyOption.ATOMIC_MOVE,
+        )
     }
 
     override fun setAside(name: String) {

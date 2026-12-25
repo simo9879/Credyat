@@ -29,6 +29,7 @@ compose.desktop {
             targetFormats(TargetFormat.Deb)
             packageName = "credyat"
             packageVersion = "1.0.0"
+            linux { iconFile.set(project.file("src/main/resources/icon.png")) }
             // Needed for secure connections to Google in the packaged app.
             modules("jdk.crypto.ec", "jdk.unsupported")
         }

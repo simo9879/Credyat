@@ -21,6 +21,13 @@ android {
         versionCode = 1
         versionName = "1.0.0"
     }
+    buildTypes {
+        release {
+            // The same key as debug builds: installed copies can update, and Google sign-in is tied
+            // to it.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
